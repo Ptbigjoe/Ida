@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Ida — Træning & Wellness</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0A0E1A;--surface:#111827;--card:#1C2333;--card2:#232B3E;
+  --border:#2A3347;--border2:#374151;
+  --teal:#00C9B1;--teal-dim:#00897B;--teal-bg:rgba(0,201,177,.08);
+  --pink:#F472B6;--pink-bg:rgba(244,114,182,.08);
+  --amber:#FBBF24;--amber-bg:rgba(251,191,36,.08);
+  --red:#F87171;--red-bg:rgba(248,113,113,.08);
+  --green:#4ADE80;--green-bg:rgba(74,222,128,.08);
+  --purple:#A78BFA;--purple-bg:rgba(167,139,250,.08);
+  --blue:#60A5FA;--blue-bg:rgba(96,165,250,.08);
+  --text:#E8EBF4;--text2:#9CA3AF;--text3:#6B7280;
+  --font:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --r:12px;--r2:8px;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:80px;font-size:14px}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,14,26,.96);
+  backdrop-filter:blur(20px);border-top:1px solid var(--border);
+  display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:10px 4px 8px;cursor:pointer;border:none;background:none;
+  color:var(--text3);transition:color .15s;gap:4px;font-family:var(--font)}
+.nav-btn.on{color:var(--teal)}
+.nav-icon{font-size:20px;line-height:1}
+.nav-label{font-size:10px;font-weight:500;letter-spacing:.02em}
+
+/* HEADER */
+.header{background:linear-gradient(180deg,#0D1220 0%,var(--bg) 100%);
+  padding:52px 16px 0;border-bottom:1px solid var(--border)}
+.hrow{display:flex;align-items:center;gap:12px;padding-bottom:16px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--purple));
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.htitle{font-size:17px;font-weight:600}
+.hsub{font-size:12px;color:var(--text2);margin-top:2px}
+.hbadge{margin-left:auto;background:var(--red-bg);color:var(--red);
+  border:1px solid rgba(248,113,113,.3);border-radius:20px;
+  padding:3px 10px;font-size:11px;font-weight:500;white-space:nowrap}
+
+/* TABS */
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 16px;gap:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:10px 14px;font-size:13px;font-weight:500;
+  color:var(--text3);border:none;background:none;cursor:pointer;
+  border-bottom:2px solid transparent;transition:all .12s;font-family:var(--font)}
+.tab.on{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* PAGES */
+.page{display:none;padding:16px;animation:fadeIn .2s ease}
+.page.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.card2{background:var(--card2);border:1px solid var(--border2);border-radius:var(--r2);padding:12px;margin-bottom:8px}
+.section-label{font-size:11px;font-weight:600;color:var(--text3);
+  letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+
+/* GOALS CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:5px 12px;font-size:12px;color:var(--text2)}
+
+/* WEEK GRID */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:14px}
+.wday{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;
+  justify-content:center;font-size:11px;font-weight:500;
+  background:var(--card2);color:var(--text3);cursor:pointer;transition:all .12s}
+.wday.gym{background:var(--teal-bg);color:var(--teal);border:1px solid rgba(0,201,177,.2)}
+.wday.mt{background:var(--green-bg);color:var(--green);border:1px solid rgba(74,222,128,.2)}
+.wday.run{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(96,165,250,.2)}
+.wday.rest{background:var(--card2);color:var(--text3)}
+.wday.today{outline:2px solid var(--teal);outline-offset:2px}
+
+/* PROGRAM ACCORDION */
+.phase-block{margin-bottom:8px}
+.phase-head{display:flex;align-items:center;gap:10px;padding:12px 14px;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  cursor:pointer;transition:background .1s}
+.phase-block.open .phase-head{border-radius:var(--r) var(--r) 0 0;border-bottom-color:transparent}
+.phase-pip{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.phase-name{font-size:14px;font-weight:500;flex:1}
+.phase-wks{font-size:12px;color:var(--text3)}
+.phase-chev{font-size:11px;color:var(--text3);transition:transform .15s}
+.phase-block.open .phase-chev{transform:rotate(90deg)}
+.phase-body{display:none;border:1px solid var(--border);border-top:none;
+  border-radius:0 0 var(--r) var(--r)}
+.phase-block.open .phase-body{display:block}
+.phase-focus{padding:10px 14px;font-size:12px;color:var(--text2);line-height:1.55;
+  border-bottom:1px solid var(--border);border-left:3px solid var(--teal);
+  background:var(--teal-bg)}
+
+.week-row{border-bottom:1px solid var(--border)}
+.week-row:last-child{border-bottom:none}
+.week-head{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer}
+.week-num{font-size:11px;font-weight:600;color:var(--teal);
+  background:var(--teal-bg);border-radius:6px;padding:2px 8px;flex-shrink:0}
+.week-title{font-size:13px;font-weight:500;flex:1}
+.week-chev{font-size:10px;color:var(--text3);transition:transform .15s}
+.week-row.open .week-chev{transform:rotate(90deg)}
+.week-body{display:none;padding:0 14px 14px}
+.week-row.open .week-body{display:block}
+
+.sessions{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.sess{border-radius:var(--r2);padding:10px 12px;border:1px solid transparent}
+.sess-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.sess-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sess-label{font-size:12px;font-weight:600}
+.sess-note{font-size:11px;color:var(--text2);line-height:1.5;margin-bottom:6px}
+.ex-table{width:100%;border-collapse:collapse}
+.ex-table tr{border-top:1px solid rgba(255,255,255,.04)}
+.ex-table tr:first-child{border-top:none}
+.ex-table td{padding:4px 0;font-size:11px}
+.ex-table td:first-child{color:var(--text)}
+.ex-table td:last-child{color:var(--teal-dim);text-align:right;padding-left:8px}
+.s-legs{background:rgba(21,101,192,.12);border-color:rgba(21,101,192,.25)}
+.s-legs .sess-label{color:#64B5F6}
+.s-legs .sess-dot{background:#1565C0}
+.s-upper{background:rgba(106,27,154,.12);border-color:rgba(106,27,154,.25)}
+.s-upper .sess-label{color:#CE93D8}
+.s-upper .sess-dot{background:#6A1B9A}
+.s-cond{background:rgba(46,125,50,.12);border-color:rgba(46,125,50,.25)}
+.s-cond .sess-label{color:#81C784}
+.s-cond .sess-dot{background:#2E7D32}
+.s-power{background:rgba(183,28,28,.12);border-color:rgba(183,28,28,.25)}
+.s-power .sess-label{color:#EF9A9A}
+.s-power .sess-dot{background:#B71C1C}
+.s-mt{background:rgba(27,94,32,.12);border-color:rgba(27,94,32,.25)}
+.s-mt .sess-label{color:#A5D6A7}
+.s-mt .sess-dot{background:#1B5E20}
+.s-run{background:rgba(13,71,161,.1);border-color:rgba(13,71,161,.2)}
+.s-run .sess-label{color:#90CAF9}
+.s-run .sess-dot{background:#0D47A1}
+.s-deload{background:var(--amber-bg);border-color:rgba(251,191,36,.2)}
+.s-deload .sess-label{color:var(--amber)}
+.s-deload .sess-dot{background:var(--amber)}
+.s-rest{background:var(--card2);border-color:var(--border2)}
+.s-rest .sess-label{color:var(--text3)}
+
+/* MENISK WARNING */
+.menisk-pill{display:flex;align-items:center;gap:8px;background:rgba(251,191,36,.1);
+  border:1px solid rgba(251,191,36,.3);border-radius:var(--r2);
+  padding:8px 12px;margin-bottom:12px;font-size:11px;color:var(--amber);font-weight:500}
+
+/* CYCLE */
+.cycle-phases{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.c-phase{border-radius:var(--r);padding:12px;border:1px solid transparent;text-align:center}
+.c-phase-name{font-size:12px;font-weight:600;margin-bottom:3px}
+.c-phase-days{font-size:10px;opacity:.7;margin-bottom:6px}
+.c-phase-rec{font-size:10px;line-height:1.4;opacity:.85}
+.cp-men{background:rgba(244,114,182,.1);border-color:rgba(244,114,182,.25);color:var(--pink)}
+.cp-fol{background:var(--green-bg);border-color:rgba(74,222,128,.2);color:var(--green)}
+.cp-ovu{background:var(--amber-bg);border-color:rgba(251,191,36,.2);color:var(--amber)}
+.cp-lut{background:var(--purple-bg);border-color:rgba(167,139,250,.2);color:var(--purple)}
+
+.cycle-setup{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.cycle-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}
+.field input,.field select{height:38px;padding:0 10px;border-radius:var(--r2);
+  border:1px solid var(--border2);background:var(--card2);
+  color:var(--text);font-size:13px;font-family:var(--font);width:100%}
+.field input:focus,.field select:focus{outline:none;border-color:var(--teal)}
+.field textarea{padding:10px;border-radius:var(--r2);border:1px solid var(--border2);
+  background:var(--card2);color:var(--text);font-size:13px;
+  font-family:var(--font);width:100%;resize:none;line-height:1.5}
+.field textarea:focus{outline:none;border-color:var(--teal)}
+
+.btn{height:40px;border-radius:var(--r2);border:none;
+  background:var(--teal);color:#000;font-size:13px;font-weight:600;
+  cursor:pointer;font-family:var(--font);width:100%;transition:opacity .12s}
+.btn:hover{opacity:.85}
+.btn-ghost{background:var(--card2);color:var(--text2);border:1px solid var(--border2)}
+
+.cycle-bar{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;margin:10px 0}
+.cb-seg{flex:1;border-radius:2px}
+.current-phase-card{border-radius:var(--r);padding:14px;margin-bottom:12px}
+
+/* LOG ENTRIES */
+.log-entry{background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:12px;margin-bottom:8px}
+.entry-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.entry-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px}
+.entry-date{font-size:11px;color:var(--text3)}
+.entry-title{font-size:13px;font-weight:500;margin-bottom:4px}
+.entry-body{font-size:12px;color:var(--text2);line-height:1.55}
+.entry-meta{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.entry-chip{font-size:10px;color:var(--text3);background:var(--card2);
+  border-radius:10px;padding:2px 7px}
+.del-btn{background:none;border:none;color:var(--text3);cursor:pointer;
+  font-size:16px;padding:2px 4px;line-height:1}
+
+/* READINESS */
+.rs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.rs-card{border-radius:var(--r);padding:12px;text-align:center;border:1px solid transparent}
+.rs-score{font-size:24px;font-weight:600;margin-bottom:2px}
+.rs-label{font-size:11px}
+
+/* STATS */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:12px;text-align:center}
+.stat-val{font-size:22px;font-weight:600;color:var(--teal);margin-bottom:2px}
+.stat-label{font-size:10px;color:var(--text3)}
+
+/* EMPTY */
+.empty{text-align:center;padding:32px 16px;color:var(--text3);font-size:13px}
+.empty-icon{font-size:32px;margin-bottom:8px}
+
+/* TOGGLE ROW */
+.toggle-row{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.toggle-btn{padding:6px 12px;border-radius:20px;border:1px solid var(--border2);
+  background:var(--card2);color:var(--text3);font-size:12px;cursor:pointer;
+  font-family:var(--font);transition:all .12s}
+.toggle-btn.on{background:var(--teal-bg);border-color:rgba(0,201,177,.4);color:var(--teal)}
+
+/* KNEE RULES */
+.rule-card{border-radius:var(--r);padding:14px;margin-bottom:10px;border:1px solid transparent}
+.rule-ok{background:var(--green-bg);border-color:rgba(74,222,128,.2)}
+.rule-warn{background:var(--amber-bg);border-color:rgba(251,191,36,.2)}
+.rule-stop{background:var(--red-bg);border-color:rgba(248,113,113,.2)}
+.rule-title{font-size:13px;font-weight:600;margin-bottom:8px}
+.rule-ok .rule-title{color:var(--green)}
+.rule-warn .rule-title{color:var(--amber)}
+.rule-stop .rule-title{color:var(--red)}
+.rule-list{list-style:none}
+.rule-list li{font-size:12px;color:var(--text2);padding:3px 0;
+  border-top:1px solid rgba(255,255,255,.04);display:flex;gap:6px}
+.rule-list li:first-child{border-top:none}
+.rule-list li::before{content:'—';color:var(--text3);flex-shrink:0}
+
+/* DIARY MOOD */
+.mood-row{display:flex;gap:8px;justify-content:space-between;margin-bottom:10px}
+.mood-btn{flex:1;aspect-ratio:1;border-radius:var(--r2);border:1px solid var(--border2);
+  background:var(--card2);font-size:20px;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;transition:all .12s;max-width:52px}
+.mood-btn.on{border-color:var(--teal);background:var(--teal-bg);transform:scale(1.08)}
+
+/* PROGRESS RING */
+.progress-ring{position:relative;width:80px;height:80px}
+.progress-ring svg{transform:rotate(-90deg)}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:18px;font-weight:600}
+.ring-sub{font-size:9px;color:var(--text3)}
+
+/* LOG EXERCISE TABLE */
+.log-ex-row{display:grid;grid-template-columns:1fr 90px 80px;gap:6px;
+  align-items:center;padding:6px 0;border-top:1px solid var(--border2)}
+.log-ex-row:first-child{border-top:none}
+.log-ex-name{font-size:12px;color:var(--text);line-height:1.3}
+.log-ex-input{height:34px;padding:0 8px;border-radius:var(--r2);
+  border:1px solid var(--border2);background:var(--card2);
+  color:var(--text);font-size:12px;font-family:var(--font);width:100%;text-align:center}
+.log-ex-input:focus{outline:none;border-color:var(--teal)}
+.log-ex-label{font-size:9px;color:var(--text3);text-align:center;margin-top:2px}
+.hist-card{background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:12px;margin-bottom:8px;cursor:pointer}
+.hist-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hist-title{font-size:13px;font-weight:600}
+.hist-date{font-size:11px;color:var(--text3)}
+.hist-body{display:none;margin-top:8px}
+.hist-card.open .hist-body{display:block}
+.hist-ex-row{display:flex;justify-content:space-between;padding:3px 0;
+  font-size:12px;border-top:1px solid var(--border2)}
+.hist-ex-row:first-child{border-top:none}
+.hist-ex-name{color:var(--text2)}
+.hist-ex-val{color:var(--teal);font-weight:500}
+.knee-badge{font-size:10px;padding:2px 7px;border-radius:10px;margin-top:6px;display:inline-block}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="hrow">
+    <div class="avatar">💪</div>
+    <div>
+      <div class="htitle">Ida Løvenskjold</div>
+      <div class="hsub">12-ugers program · Menisk-modificeret</div>
+    </div>
+    <div class="hbadge">⚠️ Menisk</div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" onclick="showPage('hjem',this)">Hjem</button>
+    <button class="tab" onclick="showPage('program',this)">Program</button>
+    <button class="tab" onclick="showPage('log',this)">Log</button>
+    <button class="tab" onclick="showPage('cyklus',this)">Cyklus</button>
+    <button class="tab" onclick="showPage('dagbog',this)">Dagbog</button>
+    <button class="tab" onclick="showPage('knae',this)">Knæregler</button>
+  </div>
+</div>
+
+<!-- ══════════════ HJEM ══════════════ -->
+<div id="page-hjem" class="page on">
+
+  <div class="menisk-pill">⚠️ Ingen spring · Ingen rotation · Ingen tunge knælaster · Stop ved låsning</div>
+
+  <div class="chips">
+    <div class="chip">⚡ Eksplosiv + hurtig</div>
+    <div class="chip">⚖️ Lean –5-7 kg</div>
+    <div class="chip">💪 Mere muskuløs</div>
+    <div class="chip">🥊 3× MT/uge</div>
+    <div class="chip">🏃 Zone 2 løb</div>
+  </div>
+
+  <div class="section-label">Denne uge</div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <div class="progress-ring">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="34" fill="none" stroke="var(--border2)" stroke-width="6"/>
+          <circle id="prog-ring" cx="40" cy="40" r="34" fill="none" stroke="var(--teal)"
+            stroke-width="6" stroke-linecap="round" stroke-dasharray="213.6"
+            stroke-dashoffset="213.6" style="transition:stroke-dashoffset .5s"/>
+        </svg>
+        <div class="ring-label"><span id="prog-num">0</span><span class="ring-sub">sessioner</span></div>
+      </div>
+      <div style="flex:1">
+        <div style="font-size:15px;font-weight:600;margin-bottom:4px" id="week-label">Uge 1</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:8px" id="week-phase">Styrke Base</div>
+        <div style="font-size:11px;color:var(--text3)" id="week-focus">Volumen + ren mekanik</div>
+      </div>
+    </div>
+    <div class="week-grid" id="week-mini"></div>
+  </div>
+
+  <div class="section-label">Dagens session</div>
+  <div class="card" id="today-card">
+    <div style="font-size:13px;color:var(--text2)">Vælg en uge i Program-fanen for at se dagens øvelser.</div>
+  </div>
+
+  <div class="section-label">Readiness check</div>
+  <div class="card">
+    <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Søvn + Energi + Knæ = /15</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <div class="field" style="flex:1"><div class="field-label">Søvn /5</div><input type="number" min="1" max="5" id="r-sovn" placeholder="1-5"></div>
+      <div class="field" style="flex:1"><div class="field-label">Energi /5</div><input type="number" min="1" max="5" id="r-energi" placeholder="1-5"></div>
+      <div class="field" style="flex:1"><div class="field-label">Knæ /5</div><input type="number" min="1" max="5" id="r-knae" placeholder="1-5"></div>
+    </div>
+    <div id="readiness-result" style="display:none;border-radius:var(--r2);padding:10px;text-align:center;font-weight:600;font-size:14px;margin-bottom:10px"></div>
+    <button class="btn" onclick="checkReadiness()">Tjek readiness</button>
+  </div>
+
+  <div class="section-label">Seneste noter</div>
+  <div id="hjem-diary-preview"></div>
+</div>
+
+<!-- ══════════════ LOG ══════════════ -->
+<div id="page-log" class="page">
+
+  <div class="section-label">Log session</div>
+  <div class="card">
+    <div class="cycle-row">
+      <div class="field"><div class="field-label">Uge</div>
+        <select id="log-week-sel">
+          <option value="">Vælg uge</option>
+        </select>
+      </div>
+      <div class="field"><div class="field-label">Session</div>
+        <select id="log-sess-sel">
+          <option value="">Vælg session</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:10px">
+      <div class="field-label">Dato</div>
+      <input type="date" id="log-date">
+    </div>
+    <div id="log-exercise-fields" style="display:none"></div>
+    <div id="log-submit-row" style="display:none">
+      <div class="field" style="margin-bottom:10px">
+        <div class="field-label">Knæreaktion efter session (0-10)</div>
+        <input type="number" id="log-knee-score" min="0" max="10" placeholder="0 = ingen smerte">
+      </div>
+      <div class="field" style="margin-bottom:10px">
+        <div class="field-label">Notater</div>
+        <textarea id="log-session-notes" rows="2" placeholder="Hvordan gik det? Knæreaktion?"></textarea>
+      </div>
+      <button class="btn" onclick="saveSessionLog()">Gem session</button>
+    </div>
+  </div>
+
+  <div class="section-label">Historik</div>
+  <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap" id="log-filter-row">
+    <button class="toggle-btn on" onclick="filterLog('all',this)">Alle</button>
+  </div>
+  <div id="log-history"></div>
+
+</div>
+
+<!-- ══════════════ PROGRAM ══════════════ -->
+<div id="page-program" class="page">
+  <div class="menisk-pill">⚠️ Ingen spring · rotation · tunge knælaster</div>
+  <div class="section-label">Vælg aktiv uge</div>
+  <div class="toggle-row" id="week-selector"></div>
+  <div id="program-content"></div>
+</div>
+
+<!-- ══════════════ CYKLUS ══════════════ -->
+<div id="page-cyklus" class="page">
+
+  <div class="section-label">Opsætning</div>
+  <div class="cycle-setup">
+    <div class="cycle-row">
+      <div class="field"><div class="field-label">Cyklusstart (dato)</div><input type="date" id="c-start"></div>
+      <div class="field"><div class="field-label">Cykluslængde (dage)</div><input type="number" id="c-len" value="28" min="21" max="40"></div>
+    </div>
+    <button class="btn" onclick="saveCycleSetup()">Gem opsætning</button>
+  </div>
+
+  <div class="section-label">Nuværende fase</div>
+  <div id="current-phase-display"></div>
+
+  <div class="section-label">Faseoversigt</div>
+  <div class="cycle-phases">
+    <div class="c-phase cp-men">
+      <div class="c-phase-name">🔴 Menstruation</div>
+      <div class="c-phase-days">Dag 1–5</div>
+      <div class="c-phase-rec">Reducer intensitet. Mobilitet + Zone 2 er perfekt.</div>
+    </div>
+    <div class="c-phase cp-fol">
+      <div class="c-phase-name">🌱 Follikulær</div>
+      <div class="c-phase-days">Dag 6–13</div>
+      <div class="c-phase-rec">Bedste fase til tung styrke og nye PR'er. Pres på.</div>
+    </div>
+    <div class="c-phase cp-ovu">
+      <div class="c-phase-name">⚡ Ovulation</div>
+      <div class="c-phase-days">Dag 14–16</div>
+      <div class="c-phase-rec">Peak power. Ideal til Dag 4 og MT-sessioner.</div>
+    </div>
+    <div class="c-phase cp-lut">
+      <div class="c-phase-name">🌙 Luteal</div>
+      <div class="c-phase-days">Dag 17–28</div>
+      <div class="c-phase-rec">Moderat intensitet. Ekstra restitution. Vær opmærksom.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Daglig log</div>
+  <div class="card">
+    <div class="cycle-row">
+      <div class="field"><div class="field-label">Dato</div><input type="date" id="cl-date"></div>
+      <div class="field"><div class="field-label">Cyklusdag</div><input type="number" id="cl-day" min="1" max="40" placeholder="1-40"></div>
+    </div>
+    <div class="cycle-row">
+      <div class="field"><div class="field-label">Humør (1-5)</div><input type="number" id="cl-mood" min="1" max="5" placeholder="1-5"></div>
+      <div class="field"><div class="field-label">Energi (1-5)</div><input type="number" id="cl-energy" min="1" max="5" placeholder="1-5"></div>
+    </div>
+    <div class="cycle-row">
+      <div class="field"><div class="field-label">Kramper (0-3)</div><input type="number" id="cl-cramps" min="0" max="3" placeholder="0-3"></div>
+      <div class="field"><div class="field-label">Søvn (1-5)</div><input type="number" id="cl-sleep" min="1" max="5" placeholder="1-5"></div>
+    </div>
+    <div class="field" style="margin-bottom:10px">
+      <div class="field-label">Symptomer / notater</div>
+      <textarea id="cl-notes" rows="2" placeholder="Træthed, oppustethed, madtrang..."></textarea>
+    </div>
+    <button class="btn" onclick="saveCycleLog()">Gem daglig log</button>
+  </div>
+
+  <div class="section-label">Tidligere logs</div>
+  <div id="cycle-entries"></div>
+</div>
+
+<!-- ══════════════ DAGBOG ══════════════ -->
+<div id="page-dagbog" class="page">
+
+  <div class="section-label">Ny dagbogsindtastning</div>
+  <div class="card">
+    <div class="cycle-row">
+      <div class="field"><div class="field-label">Dato</div><input type="date" id="d-date"></div>
+      <div class="field"><div class="field-label">Type</div>
+        <select id="d-type">
+          <option value="general">Generel</option>
+          <option value="training">Træning</option>
+          <option value="knee">Knæ</option>
+          <option value="mt">Muay Thai</option>
+          <option value="mental">Mental</option>
+          <option value="coach">Coach note</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:10px">
+      <div class="field-label">Overskrift</div>
+      <input type="text" id="d-title" placeholder="Hvad skete der i dag?">
+    </div>
+    <div style="margin-bottom:10px">
+      <div class="field-label" style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Humør</div>
+      <div class="mood-row" id="mood-selector">
+        <button class="mood-btn" data-mood="1" onclick="selectMood(1)">😔</button>
+        <button class="mood-btn" data-mood="2" onclick="selectMood(2)">😐</button>
+        <button class="mood-btn" data-mood="3" onclick="selectMood(3)">🙂</button>
+        <button class="mood-btn" data-mood="4" onclick="selectMood(4)">😊</button>
+        <button class="mood-btn" data-mood="5" onclick="selectMood(5)">🤩</button>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:10px">
+      <div class="field-label">Indhold</div>
+      <textarea id="d-body" rows="5" placeholder="Hvordan gik træningen? Hvordan har knæet reageret? Tanker og følelser..."></textarea>
+    </div>
+    <div class="cycle-row" style="margin-bottom:10px">
+      <div class="field"><div class="field-label">Knæ (1-5)</div><input type="number" id="d-knee" min="1" max="5" placeholder="1-5"></div>
+      <div class="field"><div class="field-label">Energi (1-5)</div><input type="number" id="d-energy" min="1" max="5" placeholder="1-5"></div>
+    </div>
+    <button class="btn" onclick="saveDiary()">Gem i dagbog</button>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+    <button class="toggle-btn on" onclick="filterDiary('all',this)">Alle</button>
+    <button class="toggle-btn" onclick="filterDiary('training',this)">Træning</button>
+    <button class="toggle-btn" onclick="filterDiary('knee',this)">Knæ</button>
+    <button class="toggle-btn" onclick="filterDiary('mt',this)">MT</button>
+    <button class="toggle-btn" onclick="filterDiary('coach',this)">Coach</button>
+  </div>
+
+  <div id="diary-entries"></div>
+</div>
+
+<!-- ══════════════ KNÆREGLER ══════════════ -->
+<div id="page-knae" class="page">
+  <div class="section-label">Bucket Handle Menisk — regler</div>
+  <div class="menisk-pill">⚠️ Fragment kan låse til enhver tid — uden varsel</div>
+
+  <div class="rule-card rule-stop">
+    <div class="rule-title">🚫 Aldrig — stop øjeblikkeligt</div>
+    <ul class="rule-list">
+      <li>Spring og hop — alle varianter</li>
+      <li>Dybe squats under parallelt</li>
+      <li>Rotation med belastet knæ</li>
+      <li>Tunge unilaterale knælaster</li>
+      <li>Hurdle hops og plyometriske bounds</li>
+      <li>Retningsskift og pivots med fart</li>
+      <li>Fuld kontakt kamp og sparring</li>
+    </ul>
+  </div>
+
+  <div class="rule-card rule-warn">
+    <div class="rule-title">⚠️ Gå forsigtigt frem</div>
+    <ul class="rule-list">
+      <li>Leg press — høj sæde, stop ved 90°</li>
+      <li>Leg curl — undgå fuld fleksion</li>
+      <li>Gange lunges — let vægt kun</li>
+      <li>Løb — flad overflade, under 5 km, Zone 2</li>
+      <li>MT teknik — kun let, ingen fuld sparketeknik</li>
+      <li>Coaching og padwork — kontrolleret</li>
+    </ul>
+  </div>
+
+  <div class="rule-card rule-ok">
+    <div class="rule-title">✅ Sikkert og anbefalet</div>
+    <ul class="rule-list">
+      <li>Alt upper body — bench, row, press, pull</li>
+      <li>Hip thrust og glute bridge</li>
+      <li>Hamstring curl (maskine, kontrolleret)</li>
+      <li>KB Swing — hip dominant, knæsikker</li>
+      <li>Banded Deadlift + B Stance RDL + Deficit RDL</li>
+      <li>Sled Push — lineær, ingen rotation</li>
+      <li>Seated calf raise, lateral band walk</li>
+      <li>Ski erg og airdyne (lav modstand)</li>
+      <li>Zone 2 løb på flad overflade</li>
+    </ul>
+  </div>
+
+  <div class="rule-card rule-stop">
+    <div class="rule-title">🔴 Låsning — stop al træning</div>
+    <ul class="rule-list">
+      <li>Låsning, klik eller stikkende smerter → STOP SESSION</li>
+      <li>Is på knæet — ingen belastning</li>
+      <li>Kontakt Joe og kirurg</li>
+      <li>Dokumentér hvad der skete</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--amber)">ℹ️ Husk</div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.65">
+      Bucket handle fragmentet er disloceret og kan luksere frem og låse — uden forudgående smerte. "Jeg har det fint nu" er ikke det samme som "knæet er OK". Fragment akkumulerer bruskskade over tid. Kirurgen anbefaler meniskresektion.
+      <br><br>
+      Det er Idas beslutning. Men træn smart.
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="nav">
+  <button class="nav-btn on" onclick="showPage('hjem',null,this)">
+    <span class="nav-icon">🏠</span><span class="nav-label">Hjem</span>
+  </button>
+  <button class="nav-btn" onclick="showPage('program',null,this)">
+    <span class="nav-icon">📋</span><span class="nav-label">Program</span>
+  </button>
+  <button class="nav-btn" onclick="showPage('log',null,this)">
+    <span class="nav-icon">📊</span><span class="nav-label">Log</span>
+  </button>
+  <button class="nav-btn" onclick="showPage('cyklus',null,this)">
+    <span class="nav-icon">🌸</span><span class="nav-label">Cyklus</span>
+  </button>
+  <button class="nav-btn" onclick="showPage('dagbog',null,this)">
+    <span class="nav-icon">📓</span><span class="nav-label">Dagbog</span>
+  </button>
+  <button class="nav-btn" onclick="showPage('knae',null,this)">
+    <span class="nav-icon">🦵</span><span class="nav-label">Knæ</span>
+  </button>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════
+const PROGRAM = [
+  {
+    phase:"Fase 1 — Knæsikker styrkeopbygning", wks:"Uge 1–4", pip:"#1565C0",
+    focus:"Upper body fundament + modificeret bentræning. KB Swing + Banded DL power. Pull-up progression starter. Ingen spring eller rotation.",
+    weeks:[
+      {w:1,title:"Ny start — lær bevægelsesrammen",d5:"Ben B",
+       sess:[
+        {t:"legs",l:"Dag 1 — Ben A",n:"Hip thrust, hamstring curl, calf, leg press høj sæde.",
+         ex:[["Tempo Hip Thrust (3-1-1)","5×5"],["Leg Press (høj sæde, 90°)","4×8"],["Slider Hamstring Curl","3×10"],["Seated Calf Raise","4×12"],["Copenhagen Plank","3×40s"]]},
+        {t:"upper",l:"Dag 2 — Upper A",n:"Bench, Lat Pulldown, Dead Hang, Row, OHP. Pull-up prog starter.",
+         ex:[["Bench Press","5×5"],["Lat Pulldown","4×10"],["Dead Hang","3×25s"],["Scapular Pull-Up","3×8"],["Cable Row","4×8"],["Overhead Press","4×6"],["Bicep Curl","3×12"]]},
+        {t:"cond",l:"Dag 3 — Kondition",n:"Ski Erg + Airdyne. Upper-dominant. Ingen rotation.",
+         ex:[["Ski Erg Intervaller","10×30s/45s"],["Airdyne (let)","6×40s/60s"],["Zone 2 Cooldown","15 min"]]},
+        {t:"power",l:"Dag 4 — Power",n:"KB Swing som primary. Sled push + RDL support.",
+         ex:[["Kettlebell Swing","5×8"],["Sled Push","5×20m"],["B Stance RDL","4×6/side"],["Lateral Band Walk","3×15/side"],["Hip Thrust (heavy)","3×6"]]},
+        {t:"legs",l:"Dag 5 — Ben B",n:"Komplementær bentræning. Posterior chain + abduktor.",
+         ex:[["Romanian Deadlift","4×8"],["Hip Thrust (banded)","4×10"],["Leg Curl (maskine)","3×10"],["Glute Bridge (single)","3×10/side"],["Standing Calf Raise","4×15"]]},
+        {t:"mt",l:"3× Muay Thai",n:"Ingen spark med fuldt knæbøj. Hænder + klinch fokus."},
+        {t:"run",l:"1–2× Zone 2 løb",n:"Flad overflade. Max 5 km. Log knæreaktion."}
+       ]},
+      {w:2,title:"Add load — upper body",d5:"Ben B",
+       sess:[
+        {t:"legs",l:"Dag 1 — Ben A",n:"+2,5 kg hip thrust hvis knæ ≥4 i W1.",
+         ex:[["Tempo Hip Thrust","5×5 +2,5 kg"],["Leg Press","4×8"],["Slider Hamstring Curl","3×10"],["Seated Calf Raise","4×12"],["Copenhagen Plank","3×45s"]]},
+        {t:"upper",l:"Dag 2 — Upper A",n:"Banded pull-up (tyk bånd) første gang.",
+         ex:[["Bench Press","5×5"],["Lat Pulldown","4×10"],["Banded Pull-Up (tyk)","4×5"],["Dead Hang","3×30s"],["Cable Row","4×8"],["OHP","4×6"],["Bicep Curl","3×12"]]},
+        {t:"cond",l:"Dag 3 — Kondition",n:"Heavy bag (hænder). Ingen rotationsspark.",
+         ex:[["Ski Erg","10×30s"],["Heavy Bag (hænder)","4×2 min"],["Airdyne","5×40s"],["Zone 2","10 min"]]},
+        {t:"power",l:"Dag 4 — Power",n:"Banded Deadlift ind. KB Swing tung.",
+         ex:[["Banded Deadlift","5×5"],["KB Swing","4×8"],["B Stance RDL","4×6/side"],["Sled Push","4×20m"],["Single-Leg RDL","3×6/side"]]},
+        {t:"legs",l:"Dag 5 — Ben B",ex:[["RDL","4×8"],["Hip Thrust","4×10"],["Leg Curl","3×10"],["Glute Bridge (single)","3×10/side"],["Calf Raise","4×15"]]},
+        {t:"mt",l:"3× Muay Thai",n:"Log knæscore efter hver session."},
+        {t:"run",l:"1–2× Zone 2 løb",n:"Op til 5 km."}
+       ]},
+      {w:3,title:"Styrkeuge — peak volumen",d5:"Ben B",
+       sess:[
+        {t:"legs",l:"Dag 1 — Ben A",n:"Højeste load i fase 1.",
+         ex:[["Tempo Hip Thrust","5×6 — PR"],["Leg Press","4×8"],["Slider Hamstring Curl","3×10"],["Calf Raise","4×12"],["Copenhagen Plank","3×50s"]]},
+        {t:"upper",l:"Dag 2 — Upper A",n:"Eccentric pull-up intro. Banded add reps.",
+         ex:[["Bench Press","5×4"],["Lat Pulldown","4×8"],["Banded Pull-Up (tyk)","4×6"],["Eccentric Pull-Up","3×4 (5s ned)"],["Cable Row","4×8"],["OHP","4×5"],["Bicep Curl","3×12"]]},
+        {t:"cond",l:"Dag 3 — Kondition",ex:[["Ski Erg","10×30s"],["Heavy Bag Kombos","4×2 min"],["Airdyne","6×40s"],["Mobility","10 min"]]},
+        {t:"power",l:"Dag 4 — Power",n:"B Stance RDL som primary.",
+         ex:[["B Stance RDL","5×6/side"],["KB Swing","5×8"],["Sled Push","5×20m"],["Lateral Band Walk","3×15/side"],["Hip Thrust","3×6"]]},
+        {t:"legs",l:"Dag 5 — Ben B",ex:[["RDL","4×8"],["Hip Thrust (banded)","4×10"],["Leg Curl","3×10"],["Glute Bridge","3×10/side"],["Calf Raise","4×15"],["Side-lying Abduction","3×15"]]},
+        {t:"mt",l:"3× Muay Thai",n:"Let spark teknik hvis knæ smertefrit."},
+        {t:"run",l:"1–2× Zone 2 løb"}
+       ]},
+      {w:4,title:"Peak uge — sæt upper body rekorder",d5:"Ben B",
+       sess:[
+        {t:"legs",l:"Dag 1 — Ben A",n:"Højeste hip thrust load i blokken.",
+         ex:[["Tempo Hip Thrust","5×5 — højeste load"],["Leg Press","4×8"],["Slider Hamstring Curl","3×8"],["Calf Raise","4×12"],["Copenhagen Plank","3×50s"]]},
+        {t:"upper",l:"Dag 2 — Upper A",n:"Stærkeste upper session. Eccentric 6s.",
+         ex:[["Bench Press","5×4 — PR"],["Lat Pulldown","4×6"],["Banded Pull-Up (tyk)","4×6"],["Eccentric Pull-Up","3×5 (6s ned)"],["Cable Row","4×6"],["OHP","4×4"],["Bicep Curl","3×10"]]},
+        {t:"cond",l:"Dag 3 — Kondition",ex:[["Ski Erg","10×30s"],["Heavy Bag","5×2 min"],["Airdyne","6×40s"],["Zone 2","10 min"]]},
+        {t:"power",l:"Dag 4 — Power",n:"Deficit RDL ind. Højeste power load.",
+         ex:[["Deficit RDL","4×6"],["Banded Deadlift","5×5"],["KB Swing","5×8"],["Sled Push","5×20m"],["Single-Leg RDL","3×6/side"]]},
+        {t:"legs",l:"Dag 5 — Ben B",ex:[["RDL","4×8 — tung"],["Hip Thrust","4×10"],["Leg Curl","3×10"],["Glute Bridge","3×10/side"],["Calf Raise","4×15"]]},
+        {t:"mt",l:"3× Muay Thai",n:"Bedste MT-uge. Knælog alle sessioner."},
+        {t:"run",l:"1–2× Zone 2 løb"}
+       ]}
+    ]
+  },
+  {
+    phase:"Deload — restitution", wks:"Uge 5", pip:"#B45309",
+    focus:"Load –30%, volumen –40%. Bliv frisk og evaluer knæ inden fase 2.",
+    weeks:[
+      {w:5,title:"Recover — evaluer knæ",d5:"Let/Mobilitet",
+       sess:[
+        {t:"deload",l:"Dag 1 — Let ben",ex:[["Hip Thrust (let)","3×10"],["RDL (let)","3×10"],["Calf Raise","3×12"],["Mobilitet","15 min"]]},
+        {t:"deload",l:"Dag 2 — Let upper",ex:[["Bench Press","3×8 — 60%"],["Lat Pulldown","3×12"],["Dead Hang","2×25s"],["Cable Row","3×10"]]},
+        {t:"deload",l:"Dag 3 — Zone 2",ex:[["Ski Erg Zone 2","20 min"],["Mobilitet","15 min"]]},
+        {t:"deload",l:"Dag 4 — Let power",ex:[["KB Swing (let)","3×6"],["Sled Push (let)","3×20m"]]},
+        {t:"mt",l:"2× Muay Thai (let)",n:"Teknisk fokus. Ingen sparring."},
+        {t:"run",l:"1× Let løb",n:"20–25 min. Zone 2."}
+       ]}
+    ]
+  },
+  {
+    phase:"Fase 2 — Max upper + pull-up acceleration", wks:"Uge 6–9", pip:"#6A1B9A",
+    focus:"Upper body maksimal styrke. Pull-up medium → tyndt bånd. Bentræning vedligeholdes. Dag 5 = Upper B.",
+    weeks:[
+      {w:6,title:"Medium bånd pull-up",d5:"Upper B",
+       sess:[
+        {t:"legs",l:"Dag 1 — Ben A",n:"Konservativ. Hip thrust + leg press.",
+         ex:[["Tempo Hip Thrust","4×8"],["Leg Press (let)","3×12"],["Slider Hamstring Curl","3×10"],["Calf Raise","4×12"]]},
+        {t:"upper",l:"Dag 2 — Upper A",n:"Medium bånd. Eccentric 6s. Lat Pulldown tungere.",
+         ex:[["Bench Press","5×4"],["Lat Pulldown","4×6 — tungere"],["Banded Pull-Up (medium)","4×5"],["Eccentric Pull-Up","4×4 (6s ned)"],["Cable Row","4×6"],["OHP","4×4"],["Bicep Curl","3×10"]]},
+        {t:"cond",l:"Dag 3 — Kondition",ex:[["Ski Erg","10×30s"],["Heavy Bag Kombos","4×2 min"],["Airdyne","5×40s"],["Zone 2","10 min"]]},
+        {t:"power",l:"Dag 4 — Power",n:"Banded Deadlift tung.",
+         ex:[["Banded Deadlift","6×4"],["KB Swing","5×8"],["B Stance RDL","4×6/side"],["Sled Push","5×20m"],["Hip Thrust (heavy)","3×6"]]},
+        {t:"upper",l:"Dag 5 — Upper B",ex:[["Incline DB Press","4×8"],["Cable Row (wide)","4×10"],["Lateral Raise","4×15"],["Face Pull","3×15"],["Farmer Carry","3×30m"],["Dead Hang","4×35s"]]},
+        {t:"mt",l:"3× Muay Thai",n:"Spark teknik som knæet tillader."},
+        {t:"run",l:"1–2× Zone 2 løb"}
+       ]},
+      {w:7,title:"Load op — pull-up styrke bygger",d5:"Upper B",
+       sess:[
+        {t:"legs",l:"Dag 1 — Ben A",n:"+2,5 kg hip thrust.",
+         ex:[["Tempo Hip Thrust","4×6 — tung"],["Leg Press","3×10"],["Slider Hamstring Curl","3×10"],["Calf Raise","4×12"]]},
+        {t:"upper",l:"Dag 2 — Upper A",n:"Medium bånd add reps. Eccentric 7s.",
+         ex:[["Bench Press","5×4"],["Lat Pulldown","4×6"],["Banded Pull-Up (medium)","4×6"],["Eccentric Pull-Up","4×5 (7s ned)"],["Cable Row","4×6"],["OHP","4×4"],["Bicep Curl","3×10"]]},
+        {t:"cond",l:"Dag 3 — Kondition",ex:[["Ski Erg","10×30s"],["Heavy Bag","5×2 min"],["Airdyne","6×40s"]]},
+        {t:"power",l:"Dag 4 — Power",n:"KB Swing tung.",
+         ex:[["KB Swing","6×8"],["Banded Deadlift","5×4"],["B Stance RDL","5×6/side"],["Sled Push","5×20m"],["Single-Leg RDL","3×6/side"]]},
+        {t:"upper",l:"Dag 5 — Upper B",ex:[["Incline DB Press","4×8"],["Cable Row","4×8"],["Lateral Raise","4×12"],["Farmer Carry (tung)","3×30m"],["Dead Hang","4×40s"],["Hammer Curl","3×12"]]},
+        {t:"mt",l:"3× Muay Thai"},
+        {t:"run",l:"1–2× Zone 2 løb"}
+       ]},
+      {w:8,title:"Tyndt bånd — tæt på unassisted",d5:"Upper B",
+       sess:[
+        {t:"legs",l:"Dag 1 — Ben A",n:"Vedligehold. Ingen nye knæbelastende øvelser.",
+         ex:[["Tempo Hip Thrust","4×6"],["Leg Press (let)","3×10"],["Slider Hamstring Curl","3×8"],["Calf Raise","4×12"]]},
+        {t:"upper",l:"Dag 2 — Upper A",n:"Tyndeste bånd. Eccentric 8s. Bench PR.",
+         ex:[["Bench Press","5×4 — PR forsøg"],["Lat Pulldown","4×6"],["Banded Pull-Up (tyndt)","4×5"],["Eccentric Pull-Up","4×5 (8s ned)"],["Cable Row","4×6"],["OHP","4×4"],["Bicep Curl","3×10"]]},
+        {t:"cond",l:"Dag 3 — Kondition",ex:[["Ski Erg","10×30s"],["Heavy Bag","5×2 min"],["Airdyne","6×40s"]]},
+        {t:"power",l:"Dag 4 — Power",n:"Deficit RDL tung.",
+         ex:[["Deficit RDL","5×5"],["Banded Deadlift","5×4"],["KB Swing","5×8"],["Sled Push","5×20m"],["Hip Thrust (heavy)","3×6"]]},
+        {t:"upper",l:"Dag 5 — Upper B",ex:[["Incline DB Press","4×6 — tung"],["Cable Row","4×6"],["Lateral Raise","4×12"],["Farmer Carry","4×30m"],["Dead Hang","4×45s"],["Rear Delt Fly","3×15"]]},
+        {t:"mt",l:"3× Muay Thai"},
+        {t:"run",l:"1–2× Zone 2 løb"}
+       ]},
+      {w:9,title:"Sidst hårde uge — forbered taper",d5:"Upper B",
+       sess:[
+        {t:"legs",l:"Dag 1 — Ben A",n:"Kvalitet over kvantitet.",
+         ex:[["Tempo Hip Thrust","4×5 — tyngst"],["Leg Press","3×10 — let"],["Slider Hamstring Curl","3×8"],["Calf Raise","4×12"]]},
+        {t:"upper",l:"Dag 2 — Upper A",n:"Tyndt bånd add reps. Tungeste bench.",
+         ex:[["Bench Press","5×3 — tungeste"],["Lat Pulldown","4×5"],["Banded Pull-Up (tyndt)","4×6"],["Eccentric Pull-Up","4×5 (8s ned)"],["Cable Row","4×5"],["OHP","4×3"],["Bicep Curl","3×10"]]},
+        {t:"cond",l:"Dag 3 — Kondition",ex:[["Ski Erg","10×30s"],["Heavy Bag","5×2 min"],["Airdyne","6×40s"]]},
+        {t:"power",l:"Dag 4 — Power",n:"B Stance RDL peak load.",
+         ex:[["B Stance RDL","5×6/side — tyngst"],["Banded Deadlift","6×4"],["KB Swing","6×8"],["Sled Push","5×20m"],["Single-Leg RDL","3×5/side"]]},
+        {t:"upper",l:"Dag 5 — Upper B",ex:[["Incline DB Press","4×6"],["Cable Row","4×6"],["Farmer Carry","4×30m"],["Dead Hang","4×45s"],["Tricep Pushdown","3×10"]]},
+        {t:"mt",l:"3× Muay Thai"},
+        {t:"run",l:"1–2× Zone 2"}
+       ]}
+    ]
+  },
+  {
+    phase:"Fase 3 — Power + Fight + Pull-Up Test", wks:"Uge 10–12", pip:"#0D7377",
+    focus:"Eksplosivt output. Første unassisted pull-up forsøg W10–11. Pull-up TEST W12. Dag 5 = Fight.",
+    weeks:[
+      {w:10,title:"Første unassisted pull-up forsøg",d5:"Fight",
+       sess:[
+        {t:"legs",l:"Dag 1 — Ben A (let)",n:"Load –20%. Hold mønster.",
+         ex:[["Hip Thrust","3×8 — 80%"],["Leg Press","3×10 — let"],["Calf Raise","3×12"]]},
+        {t:"upper",l:"Dag 2 — Upper A",n:"FØRSTE unassisted pull-up forsøg. Log præcist.",
+         ex:[["Bench Press","4×4"],["Lat Pulldown","3×8"],["🎯 Unassisted Pull-Up","4×1–3 — max effort"],["Banded back-up","3×5"],["Cable Row","3×8"],["OHP","3×5"],["Bicep Curl","3×12"]]},
+        {t:"cond",l:"Dag 3 — Kondition (let)",ex:[["Ski Erg","8×30s"],["Heavy Bag","3×2 min"],["Zone 2","15 min"]]},
+        {t:"power",l:"Dag 4 — Power",n:"KB Swing speed prioritet.",
+         ex:[["KB Swing","6×6"],["Deficit RDL","4×5"],["Banded Deadlift","4×4"],["Sled Push","4×20m"]]},
+        {t:"mt",l:"Dag 5 — Fight/Optional",n:"Pad work + bag. Ingen fuld sparring.",
+         ex:[["Pad Work","4 rounds×90s"],["Heavy Bag","3×2 min"],["Clinch","2×4×2 min"],["Mobilitet","12 min"]]},
+        {t:"mt",l:"2× Muay Thai (let)",n:"Reducer til 2 sessioner."},
+        {t:"run",l:"1× Let løb",n:"Max 4 km."}
+       ]},
+      {w:11,title:"Beat W10 — pres pull-up reps",d5:"Fight",
+       sess:[
+        {t:"legs",l:"Dag 1 — Ben A (let)",ex:[["Hip Thrust","3×8"],["Calf Raise","3×12"],["Lateral Band Walk","3×15"]]},
+        {t:"upper",l:"Dag 2 — Upper A",n:"Slå W10 pull-up reps.",
+         ex:[["Bench Press","4×4"],["Lat Pulldown","3×8"],["🎯 Unassisted Pull-Up","4×1–4"],["Banded back-up","2×5"],["Cable Row","3×8"],["OHP","3×5"]]},
+        {t:"cond",l:"Dag 3 — Kondition (let)",ex:[["Ski Erg","6×30s"],["Zone 2","20 min"]]},
+        {t:"power",l:"Dag 4 — Power",ex:[["Banded Deadlift","5×4"],["KB Swing","5×6"],["B Stance RDL","4×5/side"],["Sled Push","4×20m"]]},
+        {t:"mt",l:"Dag 5 — Fight/Optional",ex:[["Pad Work","5 rounds×90s"],["Heavy Bag","4×2 min"],["Assault Bike","4×60s"],["Mobilitet","12 min"]]},
+        {t:"mt",l:"1–2× Muay Thai (let)",n:"Teknisk fokus."},
+        {t:"run",l:"1× Meget let løb",n:"20–25 min."}
+       ]},
+      {w:12,title:"🎯 PULL-UP TEST + Peak uge",d5:"Fight",
+       sess:[
+        {t:"upper",l:"Dag 1 — PULL-UP TEST 🎯",n:"Max unassisted pull-ups. 5 sæt. Fuld restitution imellem. Log hvert rep.",
+         ex:[["🎯 PULL-UP TEST","5 sæt — max reps"],["Banded back-up","2×5"],["Bench Press","3×5 — let"],["Lat Pulldown","3×10"]]},
+        {t:"power",l:"Dag 4 — Power",ex:[["KB Swing","5×6"],["Deficit RDL","4×5"],["Sled Push","4×20m"]]},
+        {t:"mt",l:"Dag 5 — Fight",ex:[["Pad Work","6 rounds×90s"],["Heavy Bag","4×2 min"],["Clinch","2×4×2 min"],["Mobilitet","15 min"]]},
+        {t:"mt",l:"2–3× Muay Thai",n:"Peak fight-uge. Knæ-log alle sessioner."}
+       ]}
+    ]
+  }
+];
+
+const TYPE_CLASS={legs:'s-legs',upper:'s-upper',cond:'s-cond',power:'s-power',mt:'s-mt',run:'s-run',deload:'s-deload',rest:'s-rest'};
+const TYPE_COLORS={legs:'#1565C0',upper:'#6A1B9A',cond:'#2E7D32',power:'#B71C1C',mt:'#1B5E20',run:'#0D47A1',deload:'#B45309'};
+const MOODS=['😔','😐','🙂','😊','🤩'];
+
+// STORAGE
+function load(k,d=[]){try{return JSON.parse(localStorage.getItem('ida_'+k)||JSON.stringify(d))}catch{return d}}
+function save(k,v){try{localStorage.setItem('ida_'+k,JSON.stringify(v))}catch{}}
+
+let diary=load('diary',[]);
+let cycleLog=load('cycleLog',[]);
+let cycleSetup=load('cycleSetup',{start:'',len:28});
+let selectedMood=0;
+let activeWeek=1;
+let diaryFilter='all';
+
+// NAVIGATION
+function showPage(id,tabEl,navEl){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('on');
+  if(tabEl)tabEl.classList.add('on');
+  if(navEl)navEl.classList.add('on');
+  // sync tab + nav
+  const tabs=document.querySelectorAll('.tab');
+  const navs=document.querySelectorAll('.nav-btn');
+  const pages=['hjem','program','log','cyklus','dagbog','knae'];
+  const idx=pages.indexOf(id);
+  if(idx>=0){tabs[idx]?.classList.add('on');navs[idx]?.classList.add('on');}
+  if(id==='hjem')renderHjem();
+  if(id==='dagbog')renderDiary();
+  if(id==='cyklus')renderCycle();
+  if(id==='program')renderProgram();
+  if(id==='log')renderLog();
+}
+
+// READINESS
+function checkReadiness(){
+  const s=+document.getElementById('r-sovn').value||0;
+  const e=+document.getElementById('r-energi').value||0;
+  const k=+document.getElementById('r-knae').value||0;
+  const total=s+e+k;
+  const res=document.getElementById('readiness-result');
+  if(!s&&!e&&!k){return;}
+  res.style.display='block';
+  if(k<=2){res.style.background='rgba(248,113,113,.15)';res.style.color='#F87171';res.textContent=`Knæ ${k}/5 — Kun upper body i dag`;}
+  else if(total>=14){res.style.background='rgba(0,201,177,.12)';res.style.color='var(--teal)';res.textContent=`${total}/15 — Optimal. Pres på 💪`;}
+  else if(total>=11){res.style.background='rgba(74,222,128,.1)';res.style.color='var(--green)';res.textContent=`${total}/15 — God readiness. Normal session.`;}
+  else if(total>=8){res.style.background='rgba(251,191,36,.1)';res.style.color='var(--amber)';res.textContent=`${total}/15 — Normal. Hold dig til planen.`;}
+  else{res.style.background='rgba(248,113,113,.1)';res.style.color='var(--red)';res.textContent=`${total}/15 — Reducer volumen 20–30% i dag.`;}
+}
+
+// HJEM
+function renderHjem(){
+  const allWeeks=PROGRAM.flatMap(p=>p.weeks);
+  const wk=allWeeks.find(w=>w.w===activeWeek)||allWeeks[0];
+  const p=PROGRAM.find(ph=>ph.weeks.some(w=>w.w===activeWeek));
+  document.getElementById('week-label').textContent=`Uge ${wk.w}`;
+  document.getElementById('week-phase').textContent=p?.phase?.split('—')[1]?.trim()||p?.phase||'';
+  document.getElementById('week-focus').textContent=wk.title;
+
+  // mini week grid
+  const grid=document.getElementById('week-mini');
+  const days=['M','T','O','T','F','L','S'];
+  const typeMap=[null,'legs','upper','cond','power',null,null];
+  grid.innerHTML=days.map((d,i)=>{
+    const t=typeMap[i];
+    const cls=t?t:'rest';
+    const today=new Date().getDay();
+    const isToday=(i===((today+6)%7));
+    return `<div class="wday ${cls}${isToday?' today':''}" title="${d}">${d}</div>`;
+  }).join('');
+
+  // progress ring
+  const done=0;const total=5;
+  const circ=213.6;const off=circ*(1-done/total);
+  document.getElementById('prog-ring').style.strokeDashoffset=off;
+  document.getElementById('prog-num').textContent=done;
+
+  // diary preview
+  const prev=document.getElementById('hjem-diary-preview');
+  const recent=diary.slice().reverse().slice(0,2);
+  if(!recent.length){prev.innerHTML='<div class="empty"><div class="empty-icon">📓</div>Ingen dagbogsnotater endnu.</div>';return;}
+  prev.innerHTML=recent.map(e=>entryHTML(e,true)).join('');
+}
+
+// PROGRAM
+function buildWeekSelector(){
+  const sel=document.getElementById('week-selector');
+  const allWeeks=PROGRAM.flatMap(p=>p.weeks);
+  sel.innerHTML=allWeeks.map(w=>`<button class="toggle-btn${w.w===activeWeek?' on':''}" onclick="setActiveWeek(${w.w},this)">U${w.w}</button>`).join('');
+}
+
+function setActiveWeek(w,btn){
+  activeWeek=w;
+  document.querySelectorAll('#week-selector .toggle-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderWeekDetail(w);
+}
+
+function renderWeekDetail(wn){
+  const wk=PROGRAM.flatMap(p=>p.weeks).find(w=>w.w===wn);
+  if(!wk)return;
+  const container=document.getElementById('program-content');
+  let html=`<div class="card" style="margin-bottom:12px">
+    <div style="font-size:15px;font-weight:600;margin-bottom:4px">Uge ${wk.w} — ${wk.title}</div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Dag 5: ${wk.d5}</div>
+    <div class="sessions">`;
+  wk.sess.forEach(s=>{
+    let exHTML='';
+    if(s.ex&&s.ex.length){
+      exHTML=`<table class="ex-table">${s.ex.map(e=>`<tr><td>${e[0]}</td><td>${e[1]||''}</td></tr>`).join('')}</table>`;
+    }
+    html+=`<div class="sess ${TYPE_CLASS[s.t]||'s-rest'}">
+      <div class="sess-head"><span class="sess-dot" style="background:${TYPE_COLORS[s.t]||'#6B7280'}"></span><span class="sess-label">${s.l}</span></div>
+      ${s.n?`<div class="sess-note">${s.n}</div>`:''}
+      ${exHTML}
+    </div>`;
+  });
+  html+='</div></div>';
+  container.innerHTML=html;
+}
+
+function renderProgram(){
+  buildWeekSelector();
+  renderWeekDetail(activeWeek);
+}
+
+// CYCLE
+function getCyclePhase(day,len){
+  if(day<=5)return{name:"🔴 Menstruation",rec:"Reducer intensitet. Mobilitet og Zone 2 er perfekt.",bg:"rgba(244,114,182,.12)",color:"#F472B6"};
+  if(day<=13)return{name:"🌱 Follikulær",rec:"Bedste fase til tung styrke. Pres på belastningen.",bg:"rgba(74,222,128,.1)",color:"#4ADE80"};
+  if(day<=16)return{name:"⚡ Ovulation",rec:"Peak power. Ideal til Dag 4 power og MT.",bg:"rgba(251,191,36,.1)",color:"#FBBF24"};
+  return{name:"🌙 Luteal",rec:"Moderat intensitet. Ekstra restitution.",bg:"rgba(167,139,250,.1)",color:"#A78BFA"};
+}
+
+function saveCycleSetup(){
+  const start=document.getElementById('c-start').value;
+  const len=+document.getElementById('c-len').value||28;
+  cycleSetup={start,len};
+  save('cycleSetup',cycleSetup);
+  renderCycle();
+}
+
+function renderCycle(){
+  if(cycleSetup.start){
+    document.getElementById('c-start').value=cycleSetup.start;
+    document.getElementById('c-len').value=cycleSetup.len;
+    const start=new Date(cycleSetup.start);
+    const now=new Date();
+    const diff=Math.floor((now-start)/(1000*60*60*24));
+    const dayOfCycle=(diff%cycleSetup.len)+1;
+    const phase=getCyclePhase(dayOfCycle,cycleSetup.len);
+    document.getElementById('current-phase-display').innerHTML=`
+      <div class="current-phase-card" style="background:${phase.bg};border:1px solid ${phase.color}40;margin-bottom:12px">
+        <div style="font-size:16px;font-weight:600;color:${phase.color};margin-bottom:4px">${phase.name}</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:6px">Cyklusdag ${dayOfCycle} af ${cycleSetup.len}</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.5">${phase.rec}</div>
+      </div>`;
+  } else {
+    document.getElementById('current-phase-display').innerHTML=
+      '<div class="empty">Angiv cyklusstart for at se nuværende fase.</div>';
+  }
+  renderCycleEntries();
+}
+
+function saveCycleLog(){
+  const date=document.getElementById('cl-date').value||new Date().toLocaleDateString('da-DK');
+  const day=document.getElementById('cl-day').value;
+  const mood=document.getElementById('cl-mood').value;
+  const energy=document.getElementById('cl-energy').value;
+  const cramps=document.getElementById('cl-cramps').value;
+  const sleep=document.getElementById('cl-sleep').value;
+  const notes=document.getElementById('cl-notes').value;
+  if(!day)return;
+  const phase=getCyclePhase(+day,cycleSetup.len||28);
+  cycleLog.push({date,day,mood,energy,cramps,sleep,notes,phase:phase.name,color:phase.color,id:Date.now()});
+  save('cycleLog',cycleLog);
+  document.getElementById('cl-date').value='';
+  document.getElementById('cl-day').value='';
+  document.getElementById('cl-mood').value='';
+  document.getElementById('cl-energy').value='';
+  document.getElementById('cl-cramps').value='';
+  document.getElementById('cl-sleep').value='';
+  document.getElementById('cl-notes').value='';
+  renderCycleEntries();
+}
+
+function renderCycleEntries(){
+  const c=document.getElementById('cycle-entries');
+  if(!cycleLog.length){c.innerHTML='<div class="empty"><div class="empty-icon">🌸</div>Ingen logs endnu.</div>';return;}
+  c.innerHTML=cycleLog.slice().reverse().map(l=>`
+    <div class="log-entry">
+      <div class="entry-top">
+        <span class="entry-tag" style="background:${l.color}20;color:${l.color}">${l.phase}</span>
+        <span class="entry-date">${l.date} · Dag ${l.day}</span>
+      </div>
+      <div class="entry-meta" style="margin-top:6px">
+        ${l.mood?`<span class="entry-chip">😊 Humør ${l.mood}/5</span>`:''}
+        ${l.energy?`<span class="entry-chip">⚡ Energi ${l.energy}/5</span>`:''}
+        ${l.sleep?`<span class="entry-chip">😴 Søvn ${l.sleep}/5</span>`:''}
+        ${l.cramps?`<span class="entry-chip">🔴 Kramper ${l.cramps}/3</span>`:''}
+      </div>
+      ${l.notes?`<div class="entry-body" style="margin-top:6px">${l.notes}</div>`:''}
+    </div>`).join('');
+}
+
+// DIARY
+const TYPE_META={
+  general:{label:'Generel',color:'#9CA3AF'},
+  training:{label:'Træning',color:'#60A5FA'},
+  knee:{label:'Knæ',color:'#FBBF24'},
+  mt:{label:'Muay Thai',color:'#4ADE80'},
+  mental:{label:'Mental',color:'#A78BFA'},
+  coach:{label:'Coach note',color:'#F472B6'}
+};
+
+function selectMood(n){
+  selectedMood=n;
+  document.querySelectorAll('.mood-btn').forEach(b=>{
+    b.classList.toggle('on',+b.dataset.mood===n);
+  });
+}
+
+function saveDiary(){
+  const date=document.getElementById('d-date').value||new Date().toLocaleDateString('da-DK');
+  const type=document.getElementById('d-type').value;
+  const title=document.getElementById('d-title').value;
+  const body=document.getElementById('d-body').value;
+  const knee=document.getElementById('d-knee').value;
+  const energy=document.getElementById('d-energy').value;
+  if(!title&&!body)return;
+  diary.push({date,type,title,body,knee,energy,mood:selectedMood,id:Date.now()});
+  save('diary',diary);
+  document.getElementById('d-date').value='';
+  document.getElementById('d-title').value='';
+  document.getElementById('d-body').value='';
+  document.getElementById('d-knee').value='';
+  document.getElementById('d-energy').value='';
+  selectedMood=0;
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('on'));
+  renderDiary();
+}
+
+function deleteDiary(id){
+  diary=diary.filter(e=>e.id!==id);
+  save('diary',diary);
+  renderDiary();
+  renderHjem();
+}
+
+function filterDiary(f,btn){
+  diaryFilter=f;
+  document.querySelectorAll('#page-dagbog .toggle-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderDiary();
+}
+
+function entryHTML(e,compact=false){
+  const m=TYPE_META[e.type]||TYPE_META.general;
+  return `<div class="log-entry">
+    <div class="entry-top">
+      <span class="entry-tag" style="background:${m.color}20;color:${m.color}">${m.label}</span>
+      <div style="display:flex;align-items:center;gap:6px">
+        ${e.mood?`<span style="font-size:14px">${MOODS[e.mood-1]}</span>`:''}
+        <span class="entry-date">${e.date}</span>
+        ${!compact?`<button class="del-btn" onclick="deleteDiary(${e.id})">×</button>`:''}
+      </div>
+    </div>
+    ${e.title?`<div class="entry-title">${e.title}</div>`:''}
+    ${e.body&&!compact?`<div class="entry-body">${e.body}</div>`:''}
+    ${e.body&&compact?`<div class="entry-body" style="max-height:40px;overflow:hidden;mask-image:linear-gradient(to bottom,black 60%,transparent)">${e.body}</div>`:''}
+    <div class="entry-meta">
+      ${e.knee?`<span class="entry-chip">🦵 Knæ ${e.knee}/5</span>`:''}
+      ${e.energy?`<span class="entry-chip">⚡ Energi ${e.energy}/5</span>`:''}
+    </div>
+  </div>`;
+}
+
+function renderDiary(){
+  const c=document.getElementById('diary-entries');
+  let filtered=diary.slice().reverse();
+  if(diaryFilter!=='all')filtered=filtered.filter(e=>e.type===diaryFilter);
+  if(!filtered.length){
+    c.innerHTML='<div class="empty"><div class="empty-icon">📓</div>Ingen notater endnu.</div>';
+    return;
+  }
+  c.innerHTML=filtered.map(e=>entryHTML(e)).join('');
+}
+
+
+// ═══════════════════════════════════════════════════════════
+// SESSION LOG
+// ═══════════════════════════════════════════════════════════
+let sessionLogs = load('sessionLogs', []);
+let logFilter = 'all';
+
+function initLogSelectors() {
+  const weekSel = document.getElementById('log-week-sel');
+  if (!weekSel) return;
+  const allWeeks = PROGRAM.flatMap(p => p.weeks);
+  weekSel.innerHTML = '<option value="">Vælg uge</option>' +
+    allWeeks.map(w => `<option value="${w.w}">Uge ${w.w} — ${w.title.substring(0,30)}</option>`).join('');
+  weekSel.addEventListener('change', onWeekChange);
+  document.getElementById('log-sess-sel').addEventListener('change', onSessChange);
+}
+
+function onWeekChange() {
+  const wn = +document.getElementById('log-week-sel').value;
+  const sessSel = document.getElementById('log-sess-sel');
+  sessSel.innerHTML = '<option value="">Vælg session</option>';
+  document.getElementById('log-exercise-fields').style.display = 'none';
+  document.getElementById('log-submit-row').style.display = 'none';
+  if (!wn) return;
+  const wk = PROGRAM.flatMap(p => p.weeks).find(w => w.w === wn);
+  if (!wk) return;
+  wk.sess.filter(s => s.ex && s.ex.length).forEach((s, i) => {
+    const o = document.createElement('option');
+    o.value = i; o.textContent = s.l;
+    sessSel.appendChild(o);
+  });
+  // Build filter buttons
+  buildLogFilters();
+}
+
+function onSessChange() {
+  const wn = +document.getElementById('log-week-sel').value;
+  const si = document.getElementById('log-sess-sel').value;
+  const fields = document.getElementById('log-exercise-fields');
+  const submit = document.getElementById('log-submit-row');
+  if (!wn || si === '') { fields.style.display = 'none'; submit.style.display = 'none'; return; }
+  const wk = PROGRAM.flatMap(p => p.weeks).find(w => w.w === wn);
+  const sessions = wk.sess.filter(s => s.ex && s.ex.length);
+  const sess = sessions[+si];
+  if (!sess) return;
+  // Build exercise input rows
+  fields.style.display = 'block';
+  submit.style.display = 'block';
+  fields.innerHTML = `
+    <div style="font-size:12px;font-weight:600;color:var(--teal);margin-bottom:8px">${sess.l}</div>
+    <div style="display:grid;grid-template-columns:1fr 90px 80px;gap:6px;margin-bottom:4px">
+      <div style="font-size:10px;color:var(--text3);text-transform:uppercase">Øvelse</div>
+      <div style="font-size:10px;color:var(--text3);text-align:center;text-transform:uppercase">Vægt (kg)</div>
+      <div style="font-size:10px;color:var(--text3);text-align:center;text-transform:uppercase">Reps</div>
+    </div>` +
+    sess.ex.map((e, ei) => `
+    <div class="log-ex-row">
+      <div class="log-ex-name">${e[0]}<div style="font-size:10px;color:var(--teal-dim)">${e[1]||''}</div></div>
+      <input class="log-ex-input" type="number" step="0.5" min="0" placeholder="—" id="lw-${ei}" inputmode="decimal">
+      <input class="log-ex-input" type="number" min="0" placeholder="—" id="lr-${ei}" inputmode="numeric">
+    </div>`).join('');
+}
+
+function saveSessionLog() {
+  const wn = +document.getElementById('log-week-sel').value;
+  const si = document.getElementById('log-sess-sel').value;
+  const date = document.getElementById('log-date').value || new Date().toLocaleDateString('da-DK');
+  const knee = document.getElementById('log-knee-score').value;
+  const notes = document.getElementById('log-session-notes').value;
+  if (!wn || si === '') return;
+  const wk = PROGRAM.flatMap(p => p.weeks).find(w => w.w === wn);
+  const sessions = wk.sess.filter(s => s.ex && s.ex.length);
+  const sess = sessions[+si];
+  const exercises = sess.ex.map((e, ei) => ({
+    name: e[0],
+    target: e[1] || '',
+    weight: document.getElementById('lw-' + ei)?.value || '',
+    reps: document.getElementById('lr-' + ei)?.value || ''
+  })).filter(e => e.weight || e.reps);
+  if (!exercises.length) return;
+  sessionLogs.push({
+    id: Date.now(), date, week: wn, session: sess.l,
+    sessionType: sess.t, exercises, knee, notes
+  });
+  save('sessionLogs', sessionLogs);
+  // Reset
+  document.getElementById('log-week-sel').value = '';
+  document.getElementById('log-sess-sel').innerHTML = '<option value="">Vælg session</option>';
+  document.getElementById('log-exercise-fields').style.display = 'none';
+  document.getElementById('log-submit-row').style.display = 'none';
+  document.getElementById('log-knee-score').value = '';
+  document.getElementById('log-session-notes').value = '';
+  buildLogFilters();
+  renderLog();
+}
+
+function buildLogFilters() {
+  const row = document.getElementById('log-filter-row');
+  const weeks = [...new Set(sessionLogs.map(l => l.week))].sort((a,b)=>a-b);
+  row.innerHTML = `<button class="toggle-btn${logFilter==='all'?' on':''}" onclick="filterLog('all',this)">Alle</button>` +
+    weeks.map(w => `<button class="toggle-btn${logFilter===w?' on':''}" onclick="filterLog(${w},this)">U${w}</button>`).join('');
+}
+
+function filterLog(f, btn) {
+  logFilter = f;
+  document.querySelectorAll('#log-filter-row .toggle-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderLog();
+}
+
+function renderLog() {
+  initLogSelectors();
+  buildLogFilters();
+  const c = document.getElementById('log-history');
+  let logs = sessionLogs.slice().reverse();
+  if (logFilter !== 'all') logs = logs.filter(l => l.week === logFilter);
+  if (!logs.length) {
+    c.innerHTML = '<div class="empty"><div class="empty-icon">📊</div>Ingen logs endnu. Vælg en session ovenfor.</div>';
+    return;
+  }
+  c.innerHTML = logs.map((l, i) => {
+    const typeColor = TYPE_COLORS[l.sessionType] || '#9CA3AF';
+    const kneeColor = !l.knee ? '' : +l.knee <= 2 ? '#4ADE80' : +l.knee <= 5 ? '#FBBF24' : '#F87171';
+    return `<div class="hist-card" onclick="this.classList.toggle('open')">
+      <div class="hist-head">
+        <div>
+          <div class="hist-title">U${l.week} — ${l.session}</div>
+          <div class="hist-date">${l.date}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:11px;color:${typeColor};font-weight:600">${l.exercises.length} øvelser</div>
+          ${l.knee?`<div class="knee-badge" style="background:${kneeColor}20;color:${kneeColor}">Knæ ${l.knee}/10</div>`:''}
+        </div>
+      </div>
+      <div class="hist-body">
+        ${l.exercises.map(e => `
+          <div class="hist-ex-row">
+            <span class="hist-ex-name">${e.name}</span>
+            <span class="hist-ex-val">${e.weight ? e.weight+'kg' : '—'} × ${e.reps || '—'}</span>
+          </div>`).join('')}
+        ${l.notes ? `<div style="font-size:11px;color:var(--text3);margin-top:8px;font-style:italic">${l.notes}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// INIT
+document.getElementById('d-date').value=new Date().toISOString().split('T')[0];
+document.getElementById('log-date').value=new Date().toISOString().split('T')[0];
+document.getElementById('cl-date').value=new Date().toISOString().split('T')[0];
+if(cycleSetup.start)document.getElementById('c-start').value=cycleSetup.start;
+renderHjem();
+</script>
+</body>
+</html>
