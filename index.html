@@ -373,6 +373,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     <button class="tab" onclick="showPage('cyklus',this)">Cyklus</button>
     <button class="tab" onclick="showPage('dagbog',this)">Dagbog</button>
     <button class="tab" onclick="showPage('knae',this)">Knæregler</button>
+    <button class="tab" onclick="showPage('op',this)">Operation</button>
     <button class="tab" onclick="showPage('rediger',this)">Rediger</button>
   </div>
 </div>
@@ -386,7 +387,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     <div class="chip">⚡ Eksplosiv + hurtig</div>
     <div class="chip">⚖️ Lean –5-7 kg</div>
     <div class="chip">💪 Mere muskuløs</div>
-    <div class="chip">🥊 3× MT/uge</div>
     <div class="chip">🏃 Zone 2 løb</div>
   </div>
 
@@ -513,7 +513,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     <div class="c-phase cp-ovu">
       <div class="c-phase-name">⚡ Ovulation</div>
       <div class="c-phase-days">Dag 14–16</div>
-      <div class="c-phase-rec">Peak power. Ideal til Dag 4 og MT-sessioner.</div>
+      <div class="c-phase-rec">Peak power. Ideal til Dag 4 power.</div>
     </div>
     <div class="c-phase cp-lut">
       <div class="c-phase-name">🌙 Luteal</div>
@@ -666,6 +666,90 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
   </div>
 </div>
 
+<!-- ══════════════ OPERATION ══════════════ -->
+<div id="page-op" class="page">
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;margin-bottom:8px">🏥 Operationsdato</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input type="date" id="op-date" onchange="setOpDate(this.value)" style="flex:1">
+      <button class="btn" onclick="setOpDate('')" style="padding:8px 12px">Ryd</button>
+    </div>
+    <div id="op-count" style="margin-top:10px;font-size:22px;font-weight:700;color:var(--teal)"></div>
+    <div id="op-phase" style="font-size:12px;color:var(--text2);margin-top:4px"></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--amber)">⚠️ Til kirurgen (spørg inden)</div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.7">
+      • Resektion eller sutur af menisken? (afgør hele genoptræningen)<br>
+      • Må jeg belaste fuldt fra dag 1, eller er der begrænsninger?<br>
+      • Krykker – hvor længe? Evt. knæbeskyttelse?<br>
+      • Hvornår må jeg cykle, svømme, løbe og træne ben igen?<br>
+      • Hvornår kontrol og fysioterapi starter?<br>
+      • Bedøvelse, smertestillende og tromboseforebyggelse
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;margin-bottom:4px">✅ Forberedelse – tjekliste</div>
+    <div id="op-checklist"></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;margin-bottom:6px">💪 Pre-op: Prehab (3×/uge, ved siden af programmet)</div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.7">
+      Mål: stærk quad, hofter og balle + fuldt udstrakt knæ, så genoptræningen starter fra et højt niveau.<br><br>
+      <b>A. Knæ & quad (smertefrit)</b><br>
+      • Quad sets (stram låret, knæ helt ret) 3×10 × 5 sek<br>
+      • Terminal knæ-extension med bånd 3×15<br>
+      • Boks-step-ups lav kasse, kontrolleret 3×8/ben<br>
+      • Wall sit kort, kun hvis smertefri 3×20-30 sek<br><br>
+      <b>B. Hofte & balle</b><br>
+      • Hip thrust 3×10 · Glute bridge enben 3×10<br>
+      • Sidelæns bånd-gang 3×12/side · Clamshell 3×15<br><br>
+      <b>C. Core, overkrop & kondi</b><br>
+      • Dead bug, planke, Pallof press 3×10-30 sek<br>
+      • Lat pulldown, rows, bænkpres, bicepscurls – fortsæt som i programmet<br>
+      • Ski erg / airdyne / Zone 2 cykel 20-40 min<br><br>
+      <b>D. Øv krykke-gang</b> og ben-fri øvelser hjemme, så de sidder inden operationen.
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:var(--amber)">🛑 Stop-regler indtil operation</div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.7">
+      Ingen spring/hop · ingen rotation under belastning · ingen dybe squats eller tunge knæbelastninger · stop ved lås, "catch", hævelse eller skarp smerte.
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;margin-bottom:6px">🎒 Dagen før og operationsdagen</div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.7">
+      • Følg hospitalets faste-regler<br>
+      • Løse bukser, der kan komme over knæet<br>
+      • Krykker, is/kølepose og smertestillende hjemme<br>
+      • En voksen der kan køre og være hos dig første døgn<br>
+      • Soveplads uden trapper om muligt · hav vand og mad inden for rækkevidde
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;margin-bottom:6px">🔄 Post-op overblik (vejledende)</div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.7">
+      <b>Vigtigt:</b> Kirurgens og fysioterapeutens protokol gælder altid. Tidslinjen herunder er kun en ramme og forudsætter meniskresektion – ved sutur er forløbet markant længere og mere restriktivt.<br><br>
+      <b>Fase 1 · Uge 0-2 – Beroligelse</b><br>
+      Is, løft benet, ankelpumper, quad sets, knæ helt ret, bøjning efter smerte. Gå med støtte efter instruks. Overkrop kan trænes siddende/liggende.<br><br>
+      <b>Fase 2 · Uge 2-6 – Bevægelighed & basisstyrke</b><br>
+      Fuld bevægelighed, cykel uden modstand → let modstand, hip thrust, bånd-øvelser, step-ups lav kasse, sled push let. Overkrop som normalt.<br><br>
+      <b>Fase 3 · Uge 6-12 – Styrke</b><br>
+      RDL, banded deadlift, split squat kontrolleret, leg press moderat, Zone 2 cykel/rask gang, start jog-protokol kun efter grønt lys.<br><br>
+      <b>Fase 4 · Uge 12+ – Eksplosivitet & retur</b><br>
+      Gradvis løb, derefter lette hop → landing → plyometri, retning-skift og rotation. Afslut med test (kraft, balance, hop-symmetri) før Muay Thai igen.<br><br>
+      <b>Pull-up-mål</b> kan fortsætte hele vejen: hæng, skulderblade, bånd, negativer – uden belastning på knæet.
+    </div>
+  </div>
+</div>
+
 <!-- ══════════════ REDIGER ══════════════ -->
 <div id="page-rediger" class="page">
   <div class="editor-warn">✏️ Rediger programmet direkte. Ændringer gemmes automatisk i browseren. Brug Eksport for at gemme en backup-fil, eller Importér for at hente en gemt version.</div>
@@ -726,6 +810,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
   <button class="nav-btn" onclick="showPage('knae',null,this)">
     <span class="nav-icon">🦵</span><span class="nav-label">Knæ</span>
   </button>
+  <button class="nav-btn" onclick="showPage('op',null,this)">
+    <span class="nav-icon">🏥</span><span class="nav-label">Op</span>
+  </button>
   <button class="nav-btn" onclick="showPage('rediger',null,this)">
     <span class="nav-icon">✏️</span><span class="nav-label">Rediger</span>
   </button>
@@ -736,165 +823,1618 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 // DATA
 // ═══════════════════════════════════════════════════════════
 const DEFAULT_PROGRAM = [
-  {
-    phase:"Fase 1 — Knæsikker styrkeopbygning", wks:"Uge 1–4", pip:"#1565C0",
-    focus:"Upper body fundament + modificeret bentræning. KB Swing + Banded DL power. Pull-up progression starter. Ingen spring eller rotation.",
-    weeks:[
-      {w:1,title:"Ny start — lær bevægelsesrammen",d5:"Ben B",
-       sess:[
-        {t:"legs",l:"Dag 1 — Ben A",n:"Hip thrust, hamstring curl, calf, leg press høj sæde.",
-         ex:[["Tempo Hip Thrust (3-1-1)","5×5"],["Leg Press (høj sæde, 90°)","4×8"],["Slider Hamstring Curl","3×10"],["Seated Calf Raise","4×12"],["Copenhagen Plank","3×40s"]]},
-        {t:"upper",l:"Dag 2 — Upper A",n:"Bench, Lat Pulldown, Dead Hang, Row, OHP. Pull-up prog starter.",
-         ex:[["Bench Press","5×5"],["Lat Pulldown","4×10"],["Dead Hang","3×25s"],["Scapular Pull-Up","3×8"],["Cable Row","4×8"],["Overhead Press","4×6"],["Bicep Curl","3×12"]]},
-        {t:"cond",l:"Dag 3 — Kondition",n:"Ski Erg + Airdyne. Upper-dominant. Ingen rotation.",
-         ex:[["Ski Erg Intervaller","10×30s/45s"],["Airdyne (let)","6×40s/60s"],["Zone 2 Cooldown","15 min"]]},
-        {t:"power",l:"Dag 4 — Power",n:"KB Swing som primary. Sled push + RDL support.",
-         ex:[["Kettlebell Swing","5×8"],["Sled Push","5×20m"],["B Stance RDL","4×6/side"],["Lateral Band Walk","3×15/side"],["Hip Thrust (heavy)","3×6"]]},
-        {t:"legs",l:"Dag 5 — Ben B",n:"Komplementær bentræning. Posterior chain + abduktor.",
-         ex:[["Romanian Deadlift","4×8"],["Hip Thrust (banded)","4×10"],["Leg Curl (maskine)","3×10"],["Glute Bridge (single)","3×10/side"],["Standing Calf Raise","4×15"]]},
-        {t:"run",l:"1–2× Zone 2 løb",n:"Flad overflade. Max 5 km. Log knæreaktion."}
-       ]},
-      {w:2,title:"Add load — upper body",d5:"Ben B",
-       sess:[
-        {t:"legs",l:"Dag 1 — Ben A",n:"+2,5 kg hip thrust hvis knæ ≥4 i W1.",
-         ex:[["Tempo Hip Thrust","5×5 +2,5 kg"],["Leg Press","4×8"],["Slider Hamstring Curl","3×10"],["Seated Calf Raise","4×12"],["Copenhagen Plank","3×45s"]]},
-        {t:"upper",l:"Dag 2 — Upper A",n:"Banded pull-up (tyk bånd) første gang.",
-         ex:[["Bench Press","5×5"],["Lat Pulldown","4×10"],["Banded Pull-Up (tyk)","4×5"],["Dead Hang","3×30s"],["Cable Row","4×8"],["OHP","4×6"],["Bicep Curl","3×12"]]},
-        {t:"cond",l:"Dag 3 — Kondition",n:"Heavy bag (hænder). Ingen rotationsspark.",
-         ex:[["Ski Erg","10×30s"],["Heavy Bag (hænder)","4×2 min"],["Airdyne","5×40s"],["Zone 2","10 min"]]},
-        {t:"power",l:"Dag 4 — Power",n:"Banded Deadlift ind. KB Swing tung.",
-         ex:[["Banded Deadlift","5×5"],["KB Swing","4×8"],["B Stance RDL","4×6/side"],["Sled Push","4×20m"],["Single-Leg RDL","3×6/side"]]},
-        {t:"legs",l:"Dag 5 — Ben B",ex:[["RDL","4×8"],["Hip Thrust","4×10"],["Leg Curl","3×10"],["Glute Bridge (single)","3×10/side"],["Calf Raise","4×15"]]},
-        {t:"run",l:"1–2× Zone 2 løb",n:"Op til 5 km."}
-       ]},
-      {w:3,title:"Styrkeuge — peak volumen",d5:"Ben B",
-       sess:[
-        {t:"legs",l:"Dag 1 — Ben A",n:"Højeste load i fase 1.",
-         ex:[["Tempo Hip Thrust","5×6 — PR"],["Leg Press","4×8"],["Slider Hamstring Curl","3×10"],["Calf Raise","4×12"],["Copenhagen Plank","3×50s"]]},
-        {t:"upper",l:"Dag 2 — Upper A",n:"Eccentric pull-up intro. Banded add reps.",
-         ex:[["Bench Press","5×4"],["Lat Pulldown","4×8"],["Banded Pull-Up (tyk)","4×6"],["Eccentric Pull-Up","3×4 (5s ned)"],["Cable Row","4×8"],["OHP","4×5"],["Bicep Curl","3×12"]]},
-        {t:"cond",l:"Dag 3 — Kondition",ex:[["Ski Erg","10×30s"],["Heavy Bag Kombos","4×2 min"],["Airdyne","6×40s"],["Mobility","10 min"]]},
-        {t:"power",l:"Dag 4 — Power",n:"B Stance RDL som primary.",
-         ex:[["B Stance RDL","5×6/side"],["KB Swing","5×8"],["Sled Push","5×20m"],["Lateral Band Walk","3×15/side"],["Hip Thrust","3×6"]]},
-        {t:"legs",l:"Dag 5 — Ben B",ex:[["RDL","4×8"],["Hip Thrust (banded)","4×10"],["Leg Curl","3×10"],["Glute Bridge","3×10/side"],["Calf Raise","4×15"],["Side-lying Abduction","3×15"]]},
-        {t:"run",l:"1–2× Zone 2 løb"}
-       ]},
-      {w:4,title:"Peak uge — sæt upper body rekorder",d5:"Ben B",
-       sess:[
-        {t:"legs",l:"Dag 1 — Ben A",n:"Højeste hip thrust load i blokken.",
-         ex:[["Tempo Hip Thrust","5×5 — højeste load"],["Leg Press","4×8"],["Slider Hamstring Curl","3×8"],["Calf Raise","4×12"],["Copenhagen Plank","3×50s"]]},
-        {t:"upper",l:"Dag 2 — Upper A",n:"Stærkeste upper session. Eccentric 6s.",
-         ex:[["Bench Press","5×4 — PR"],["Lat Pulldown","4×6"],["Banded Pull-Up (tyk)","4×6"],["Eccentric Pull-Up","3×5 (6s ned)"],["Cable Row","4×6"],["OHP","4×4"],["Bicep Curl","3×10"]]},
-        {t:"cond",l:"Dag 3 — Kondition",ex:[["Ski Erg","10×30s"],["Heavy Bag","5×2 min"],["Airdyne","6×40s"],["Zone 2","10 min"]]},
-        {t:"power",l:"Dag 4 — Power",n:"Deficit RDL ind. Højeste power load.",
-         ex:[["Deficit RDL","4×6"],["Banded Deadlift","5×5"],["KB Swing","5×8"],["Sled Push","5×20m"],["Single-Leg RDL","3×6/side"]]},
-        {t:"legs",l:"Dag 5 — Ben B",ex:[["RDL","4×8 — tung"],["Hip Thrust","4×10"],["Leg Curl","3×10"],["Glute Bridge","3×10/side"],["Calf Raise","4×15"]]},
-        {t:"run",l:"1–2× Zone 2 løb"}
-       ]}
+ {
+  "phase": "Fase 1 — Knæsikker styrkeopbygning",
+  "wks": "Uge 1–4",
+  "pip": "#1565C0",
+  "focus": "Tung posterior chain, avanceret upper body og pull-up progression. Ben to gange om ugen. Ingen spring, rotation eller dyb knæbøjning.",
+  "weeks": [
+   {
+    "w": 1,
+    "title": "Ny start — kvalitet og tempo",
+    "d5": "Ben B",
+    "sess": [
+     {
+      "t": "legs",
+      "l": "Dag 1 — Ben A (hofte & baglår)",
+      "ex": [
+       [
+        "Barbell Hip Thrust (pause)",
+        "5×5 pause 2s"
+       ],
+       [
+        "Hex Bar RDL",
+        "4×6"
+       ],
+       [
+        "Nordic Curl (assisteret)",
+        "3×4 (assisteret)"
+       ],
+       [
+        "Single-Leg Hip Thrust",
+        "3×8/side"
+       ],
+       [
+        "Copenhagen Plank",
+        "3×40s"
+       ],
+       [
+        "Tibialis Raise",
+        "3×15"
+       ]
+      ],
+      "n": "Tung posterior chain. Ingen dyb knæbøjning."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 2 — Upper A (push + pull)",
+      "ex": [
+       [
+        "Pause Bench Press",
+        "5×5"
+       ],
+       [
+        "Banded Pull-Up (tyk)",
+        "4×5"
+       ],
+       [
+        "Eccentric Pull-Up",
+        "3×3 (5s ned)"
+       ],
+       [
+        "Single-Arm Lat Pulldown",
+        "4×8/arm"
+       ],
+       [
+        "Chest-Supported Row",
+        "4×8"
+       ],
+       [
+        "Landmine Press",
+        "3×8/arm"
+       ],
+       [
+        "Incline DB Curl",
+        "3×10"
+       ]
+      ],
+      "n": "Pull-up progression i gang."
+     },
+     {
+      "t": "cond",
+      "l": "Dag 3 — Kondition",
+      "ex": [
+       [
+        "Ski Erg Intervaller",
+        "10×30s/45s"
+       ],
+       [
+        "Sled Drag (baglæns)",
+        "5×20m"
+       ],
+       [
+        "Battle Ropes",
+        "6×20s"
+       ],
+       [
+        "Zone 2 Airdyne",
+        "15 min"
+       ]
+      ],
+      "n": "Upper-dominant, ingen rotation."
+     },
+     {
+      "t": "power",
+      "l": "Dag 4 — Power",
+      "ex": [
+       [
+        "Hex Bar Deadlift (speed)",
+        "5×3 (speed)"
+       ],
+       [
+        "KB Swing (tung)",
+        "5×8"
+       ],
+       [
+        "Sled Sprint",
+        "6×15m"
+       ],
+       [
+        "Med Ball Slam",
+        "4×6"
+       ],
+       [
+        "B Stance RDL",
+        "3×6/side"
+       ]
+      ],
+      "n": "Hastighed og kraft uden hop eller rotation."
+     },
+     {
+      "t": "legs",
+      "l": "Dag 5 — Ben B (hofte & stabilitet)",
+      "ex": [
+       [
+        "Deficit RDL",
+        "4×6"
+       ],
+       [
+        "Banded Deadlift",
+        "4×5"
+       ],
+       [
+        "Cable Pull-Through",
+        "3×10"
+       ],
+       [
+        "Reverse Hyper",
+        "3×12"
+       ],
+       [
+        "Standing Calf Raise",
+        "4×12"
+       ],
+       [
+        "Side Plank Abduction",
+        "3×10/side"
+       ]
+      ],
+      "n": "Anden bendag. Hofte + ballestabilitet."
+     },
+     {
+      "t": "run",
+      "l": "1–2× Zone 2 løb",
+      "n": "Flad overflade. Op til 5 km. Log knæreaktion."
+     }
     ]
-  },
-  {
-    phase:"Deload — restitution", wks:"Uge 5", pip:"#B45309",
-    focus:"Load –30%, volumen –40%. Bliv frisk og evaluer knæ inden fase 2.",
-    weeks:[
-      {w:5,title:"Recover — evaluer knæ",d5:"Let/Mobilitet",
-       sess:[
-        {t:"deload",l:"Dag 1 — Let ben",ex:[["Hip Thrust (let)","3×10"],["RDL (let)","3×10"],["Calf Raise","3×12"],["Mobilitet","15 min"]]},
-        {t:"deload",l:"Dag 2 — Let upper",ex:[["Bench Press","3×8 — 60%"],["Lat Pulldown","3×12"],["Dead Hang","2×25s"],["Cable Row","3×10"]]},
-        {t:"deload",l:"Dag 3 — Zone 2",ex:[["Ski Erg Zone 2","20 min"],["Mobilitet","15 min"]]},
-        {t:"deload",l:"Dag 4 — Let power",ex:[["KB Swing (let)","3×6"],["Sled Push (let)","3×20m"]]},
-        {t:"run",l:"1× Let løb",n:"20–25 min. Zone 2."}
-       ]}
+   },
+   {
+    "w": 2,
+    "title": "Add load",
+    "d5": "Ben B",
+    "sess": [
+     {
+      "t": "legs",
+      "l": "Dag 1 — Ben A (hofte & baglår)",
+      "ex": [
+       [
+        "Barbell Hip Thrust (pause)",
+        "5×5 +2,5 kg"
+       ],
+       [
+        "Hex Bar RDL",
+        "4×5"
+       ],
+       [
+        "Nordic Curl (assisteret)",
+        "3×5 (assisteret)"
+       ],
+       [
+        "Single-Leg Hip Thrust",
+        "3×8/side"
+       ],
+       [
+        "Copenhagen Plank",
+        "3×40s"
+       ],
+       [
+        "Tibialis Raise",
+        "3×15"
+       ]
+      ],
+      "n": "Tung posterior chain. Ingen dyb knæbøjning."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 2 — Upper A (push + pull)",
+      "ex": [
+       [
+        "Pause Bench Press",
+        "5×5 +2,5 kg"
+       ],
+       [
+        "Banded Pull-Up (tyk)",
+        "4×6"
+       ],
+       [
+        "Eccentric Pull-Up",
+        "3×4 (5s ned)"
+       ],
+       [
+        "Single-Arm Lat Pulldown",
+        "4×8/arm"
+       ],
+       [
+        "Chest-Supported Row",
+        "4×8"
+       ],
+       [
+        "Landmine Press",
+        "3×8/arm"
+       ],
+       [
+        "Incline DB Curl",
+        "3×10"
+       ]
+      ],
+      "n": "Pull-up progression i gang."
+     },
+     {
+      "t": "cond",
+      "l": "Dag 3 — Kondition",
+      "ex": [
+       [
+        "Ski Erg Intervaller",
+        "10×30s/45s"
+       ],
+       [
+        "Sled Drag (baglæns)",
+        "5×20m"
+       ],
+       [
+        "Battle Ropes",
+        "6×20s"
+       ],
+       [
+        "Zone 2 Airdyne",
+        "15 min"
+       ]
+      ],
+      "n": "Upper-dominant, ingen rotation."
+     },
+     {
+      "t": "power",
+      "l": "Dag 4 — Power",
+      "ex": [
+       [
+        "Hex Bar Deadlift (speed)",
+        "5×3 +band"
+       ],
+       [
+        "KB Swing (tung)",
+        "5×8"
+       ],
+       [
+        "Sled Sprint",
+        "6×15m"
+       ],
+       [
+        "Med Ball Slam",
+        "4×6"
+       ],
+       [
+        "B Stance RDL",
+        "3×6/side"
+       ]
+      ],
+      "n": "Hastighed og kraft uden hop eller rotation."
+     },
+     {
+      "t": "legs",
+      "l": "Dag 5 — Ben B (hofte & stabilitet)",
+      "ex": [
+       [
+        "Deficit RDL",
+        "4×6"
+       ],
+       [
+        "Banded Deadlift",
+        "4×5"
+       ],
+       [
+        "Cable Pull-Through",
+        "3×10"
+       ],
+       [
+        "Reverse Hyper",
+        "3×12"
+       ],
+       [
+        "Standing Calf Raise",
+        "4×12"
+       ],
+       [
+        "Side Plank Abduction",
+        "3×10/side"
+       ]
+      ],
+      "n": "Anden bendag. Hofte + ballestabilitet."
+     },
+     {
+      "t": "run",
+      "l": "1–2× Zone 2 løb",
+      "n": "Flad overflade. Op til 5 km. Log knæreaktion."
+     }
     ]
-  },
-  {
-    phase:"Fase 2 — Max upper + pull-up acceleration", wks:"Uge 6–9", pip:"#6A1B9A",
-    focus:"Upper body maksimal styrke. Pull-up medium → tyndt bånd. Bentræning vedligeholdes. Dag 5 = Upper B.",
-    weeks:[
-      {w:6,title:"Medium bånd pull-up",d5:"Upper B",
-       sess:[
-        {t:"legs",l:"Dag 1 — Ben A",n:"Konservativ. Hip thrust + leg press.",
-         ex:[["Tempo Hip Thrust","4×8"],["Leg Press (let)","3×12"],["Slider Hamstring Curl","3×10"],["Calf Raise","4×12"]]},
-        {t:"upper",l:"Dag 2 — Upper A",n:"Medium bånd. Eccentric 6s. Lat Pulldown tungere.",
-         ex:[["Bench Press","5×4"],["Lat Pulldown","4×6 — tungere"],["Banded Pull-Up (medium)","4×5"],["Eccentric Pull-Up","4×4 (6s ned)"],["Cable Row","4×6"],["OHP","4×4"],["Bicep Curl","3×10"]]},
-        {t:"cond",l:"Dag 3 — Kondition",ex:[["Ski Erg","10×30s"],["Heavy Bag Kombos","4×2 min"],["Airdyne","5×40s"],["Zone 2","10 min"]]},
-        {t:"power",l:"Dag 4 — Power",n:"Banded Deadlift tung.",
-         ex:[["Banded Deadlift","6×4"],["KB Swing","5×8"],["B Stance RDL","4×6/side"],["Sled Push","5×20m"],["Hip Thrust (heavy)","3×6"]]},
-        {t:"upper",l:"Dag 5 — Upper B",ex:[["Incline DB Press","4×8"],["Cable Row (wide)","4×10"],["Lateral Raise","4×15"],["Face Pull","3×15"],["Farmer Carry","3×30m"],["Dead Hang","4×35s"]]},
-        {t:"run",l:"1–2× Zone 2 løb"}
-       ]},
-      {w:7,title:"Load op — pull-up styrke bygger",d5:"Upper B",
-       sess:[
-        {t:"legs",l:"Dag 1 — Ben A",n:"+2,5 kg hip thrust.",
-         ex:[["Tempo Hip Thrust","4×6 — tung"],["Leg Press","3×10"],["Slider Hamstring Curl","3×10"],["Calf Raise","4×12"]]},
-        {t:"upper",l:"Dag 2 — Upper A",n:"Medium bånd add reps. Eccentric 7s.",
-         ex:[["Bench Press","5×4"],["Lat Pulldown","4×6"],["Banded Pull-Up (medium)","4×6"],["Eccentric Pull-Up","4×5 (7s ned)"],["Cable Row","4×6"],["OHP","4×4"],["Bicep Curl","3×10"]]},
-        {t:"cond",l:"Dag 3 — Kondition",ex:[["Ski Erg","10×30s"],["Heavy Bag","5×2 min"],["Airdyne","6×40s"]]},
-        {t:"power",l:"Dag 4 — Power",n:"KB Swing tung.",
-         ex:[["KB Swing","6×8"],["Banded Deadlift","5×4"],["B Stance RDL","5×6/side"],["Sled Push","5×20m"],["Single-Leg RDL","3×6/side"]]},
-        {t:"upper",l:"Dag 5 — Upper B",ex:[["Incline DB Press","4×8"],["Cable Row","4×8"],["Lateral Raise","4×12"],["Farmer Carry (tung)","3×30m"],["Dead Hang","4×40s"],["Hammer Curl","3×12"]]},
-        {t:"run",l:"1–2× Zone 2 løb"}
-       ]},
-      {w:8,title:"Tyndt bånd — tæt på unassisted",d5:"Upper B",
-       sess:[
-        {t:"legs",l:"Dag 1 — Ben A",n:"Vedligehold. Ingen nye knæbelastende øvelser.",
-         ex:[["Tempo Hip Thrust","4×6"],["Leg Press (let)","3×10"],["Slider Hamstring Curl","3×8"],["Calf Raise","4×12"]]},
-        {t:"upper",l:"Dag 2 — Upper A",n:"Tyndeste bånd. Eccentric 8s. Bench PR.",
-         ex:[["Bench Press","5×4 — PR forsøg"],["Lat Pulldown","4×6"],["Banded Pull-Up (tyndt)","4×5"],["Eccentric Pull-Up","4×5 (8s ned)"],["Cable Row","4×6"],["OHP","4×4"],["Bicep Curl","3×10"]]},
-        {t:"cond",l:"Dag 3 — Kondition",ex:[["Ski Erg","10×30s"],["Heavy Bag","5×2 min"],["Airdyne","6×40s"]]},
-        {t:"power",l:"Dag 4 — Power",n:"Deficit RDL tung.",
-         ex:[["Deficit RDL","5×5"],["Banded Deadlift","5×4"],["KB Swing","5×8"],["Sled Push","5×20m"],["Hip Thrust (heavy)","3×6"]]},
-        {t:"upper",l:"Dag 5 — Upper B",ex:[["Incline DB Press","4×6 — tung"],["Cable Row","4×6"],["Lateral Raise","4×12"],["Farmer Carry","4×30m"],["Dead Hang","4×45s"],["Rear Delt Fly","3×15"]]},
-        {t:"run",l:"1–2× Zone 2 løb"}
-       ]},
-      {w:9,title:"Sidst hårde uge — forbered taper",d5:"Upper B",
-       sess:[
-        {t:"legs",l:"Dag 1 — Ben A",n:"Kvalitet over kvantitet.",
-         ex:[["Tempo Hip Thrust","4×5 — tyngst"],["Leg Press","3×10 — let"],["Slider Hamstring Curl","3×8"],["Calf Raise","4×12"]]},
-        {t:"upper",l:"Dag 2 — Upper A",n:"Tyndt bånd add reps. Tungeste bench.",
-         ex:[["Bench Press","5×3 — tungeste"],["Lat Pulldown","4×5"],["Banded Pull-Up (tyndt)","4×6"],["Eccentric Pull-Up","4×5 (8s ned)"],["Cable Row","4×5"],["OHP","4×3"],["Bicep Curl","3×10"]]},
-        {t:"cond",l:"Dag 3 — Kondition",ex:[["Ski Erg","10×30s"],["Heavy Bag","5×2 min"],["Airdyne","6×40s"]]},
-        {t:"power",l:"Dag 4 — Power",n:"B Stance RDL peak load.",
-         ex:[["B Stance RDL","5×6/side — tyngst"],["Banded Deadlift","6×4"],["KB Swing","6×8"],["Sled Push","5×20m"],["Single-Leg RDL","3×5/side"]]},
-        {t:"upper",l:"Dag 5 — Upper B",ex:[["Incline DB Press","4×6"],["Cable Row","4×6"],["Farmer Carry","4×30m"],["Dead Hang","4×45s"],["Tricep Pushdown","3×10"]]},
-        {t:"run",l:"1–2× Zone 2"}
-       ]}
+   },
+   {
+    "w": 3,
+    "title": "Styrkeuge — peak volumen",
+    "d5": "Ben B",
+    "sess": [
+     {
+      "t": "legs",
+      "l": "Dag 1 — Ben A (hofte & baglår)",
+      "ex": [
+       [
+        "Barbell Hip Thrust (pause)",
+        "5×4 — PR"
+       ],
+       [
+        "Hex Bar RDL",
+        "4×5 +5 kg"
+       ],
+       [
+        "Nordic Curl (assisteret)",
+        "3×5"
+       ],
+       [
+        "Single-Leg Hip Thrust",
+        "3×8/side"
+       ],
+       [
+        "Copenhagen Plank",
+        "3×40s"
+       ],
+       [
+        "Tibialis Raise",
+        "3×15"
+       ]
+      ],
+      "n": "Tung posterior chain. Ingen dyb knæbøjning."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 2 — Upper A (push + pull)",
+      "ex": [
+       [
+        "Pause Bench Press",
+        "5×4 — PR"
+       ],
+       [
+        "Banded Pull-Up (tyk)",
+        "5×6"
+       ],
+       [
+        "Eccentric Pull-Up",
+        "3×4 (6s ned)"
+       ],
+       [
+        "Single-Arm Lat Pulldown",
+        "4×8/arm"
+       ],
+       [
+        "Chest-Supported Row",
+        "4×8"
+       ],
+       [
+        "Landmine Press",
+        "3×8/arm"
+       ],
+       [
+        "Incline DB Curl",
+        "3×10"
+       ]
+      ],
+      "n": "Pull-up progression i gang."
+     },
+     {
+      "t": "cond",
+      "l": "Dag 3 — Kondition",
+      "ex": [
+       [
+        "Ski Erg Intervaller",
+        "10×30s/45s"
+       ],
+       [
+        "Sled Drag (baglæns)",
+        "5×20m"
+       ],
+       [
+        "Battle Ropes",
+        "6×20s"
+       ],
+       [
+        "Zone 2 Airdyne",
+        "15 min"
+       ]
+      ],
+      "n": "Upper-dominant, ingen rotation."
+     },
+     {
+      "t": "power",
+      "l": "Dag 4 — Power",
+      "ex": [
+       [
+        "Hex Bar Deadlift (speed)",
+        "6×3"
+       ],
+       [
+        "KB Swing (tung)",
+        "5×8"
+       ],
+       [
+        "Sled Sprint",
+        "6×15m"
+       ],
+       [
+        "Med Ball Slam",
+        "4×6"
+       ],
+       [
+        "B Stance RDL",
+        "3×6/side"
+       ]
+      ],
+      "n": "Hastighed og kraft uden hop eller rotation."
+     },
+     {
+      "t": "legs",
+      "l": "Dag 5 — Ben B (hofte & stabilitet)",
+      "ex": [
+       [
+        "Deficit RDL",
+        "4×6"
+       ],
+       [
+        "Banded Deadlift",
+        "4×5"
+       ],
+       [
+        "Cable Pull-Through",
+        "3×10"
+       ],
+       [
+        "Reverse Hyper",
+        "3×12"
+       ],
+       [
+        "Standing Calf Raise",
+        "4×12"
+       ],
+       [
+        "Side Plank Abduction",
+        "3×10/side"
+       ]
+      ],
+      "n": "Anden bendag. Hofte + ballestabilitet."
+     },
+     {
+      "t": "run",
+      "l": "1–2× Zone 2 løb",
+      "n": "Flad overflade. Op til 5 km. Log knæreaktion."
+     }
     ]
-  },
-  {
-    phase:"Fase 3 — Power + Fight + Pull-Up Test", wks:"Uge 10–12", pip:"#0D7377",
-    focus:"Eksplosivt output. Første unassisted pull-up forsøg W10–11. Pull-up TEST W12. Dag 5 = Fight.",
-    weeks:[
-      {w:10,title:"Første unassisted pull-up forsøg",d5:"Fight",
-       sess:[
-        {t:"legs",l:"Dag 1 — Ben A (let)",n:"Load –20%. Hold mønster.",
-         ex:[["Hip Thrust","3×8 — 80%"],["Leg Press","3×10 — let"],["Calf Raise","3×12"]]},
-        {t:"upper",l:"Dag 2 — Upper A",n:"FØRSTE unassisted pull-up forsøg. Log præcist.",
-         ex:[["Bench Press","4×4"],["Lat Pulldown","3×8"],["🎯 Unassisted Pull-Up","4×1–3 — max effort"],["Banded back-up","3×5"],["Cable Row","3×8"],["OHP","3×5"],["Bicep Curl","3×12"]]},
-        {t:"cond",l:"Dag 3 — Kondition (let)",ex:[["Ski Erg","8×30s"],["Heavy Bag","3×2 min"],["Zone 2","15 min"]]},
-        {t:"power",l:"Dag 4 — Power",n:"KB Swing speed prioritet.",
-         ex:[["KB Swing","6×6"],["Deficit RDL","4×5"],["Banded Deadlift","4×4"],["Sled Push","4×20m"]]},
-        
-        {t:"run",l:"1× Let løb",n:"Max 4 km."}
-       ]},
-      {w:11,title:"Beat W10 — pres pull-up reps",d5:"Fight",
-       sess:[
-        {t:"legs",l:"Dag 1 — Ben A (let)",ex:[["Hip Thrust","3×8"],["Calf Raise","3×12"],["Lateral Band Walk","3×15"]]},
-        {t:"upper",l:"Dag 2 — Upper A",n:"Slå W10 pull-up reps.",
-         ex:[["Bench Press","4×4"],["Lat Pulldown","3×8"],["🎯 Unassisted Pull-Up","4×1–4"],["Banded back-up","2×5"],["Cable Row","3×8"],["OHP","3×5"]]},
-        {t:"cond",l:"Dag 3 — Kondition (let)",ex:[["Ski Erg","6×30s"],["Zone 2","20 min"]]},
-        {t:"power",l:"Dag 4 — Power",ex:[["Banded Deadlift","5×4"],["KB Swing","5×6"],["B Stance RDL","4×5/side"],["Sled Push","4×20m"]]},
-        
-        {t:"run",l:"1× Meget let løb",n:"20–25 min."}
-       ]},
-      {w:12,title:"🎯 PULL-UP TEST + Peak uge",d5:"Fight",
-       sess:[
-        {t:"upper",l:"Dag 1 — PULL-UP TEST 🎯",n:"Max unassisted pull-ups. 5 sæt. Fuld restitution imellem. Log hvert rep.",
-         ex:[["🎯 PULL-UP TEST","5 sæt — max reps"],["Banded back-up","2×5"],["Bench Press","3×5 — let"],["Lat Pulldown","3×10"]]},
-        {t:"power",l:"Dag 4 — Power",ex:[["KB Swing","5×6"],["Deficit RDL","4×5"],["Sled Push","4×20m"]]},
-        ]}
+   },
+   {
+    "w": 4,
+    "title": "Peak uge — rekorder",
+    "d5": "Ben B",
+    "sess": [
+     {
+      "t": "legs",
+      "l": "Dag 1 — Ben A (hofte & baglår)",
+      "ex": [
+       [
+        "Barbell Hip Thrust (pause)",
+        "5×3 — højeste load"
+       ],
+       [
+        "Hex Bar RDL",
+        "4×4 — tung"
+       ],
+       [
+        "Nordic Curl (assisteret)",
+        "3×6 — kontrolleret"
+       ],
+       [
+        "Single-Leg Hip Thrust",
+        "3×8/side"
+       ],
+       [
+        "Copenhagen Plank",
+        "3×40s"
+       ],
+       [
+        "Tibialis Raise",
+        "3×15"
+       ]
+      ],
+      "n": "Tung posterior chain. Ingen dyb knæbøjning."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 2 — Upper A (push + pull)",
+      "ex": [
+       [
+        "Pause Bench Press",
+        "5×4 — PR"
+       ],
+       [
+        "Banded Pull-Up (tyk)",
+        "5×6 — pause top"
+       ],
+       [
+        "Eccentric Pull-Up",
+        "3×5 (6s ned)"
+       ],
+       [
+        "Single-Arm Lat Pulldown",
+        "4×8/arm"
+       ],
+       [
+        "Chest-Supported Row",
+        "4×8"
+       ],
+       [
+        "Landmine Press",
+        "3×8/arm"
+       ],
+       [
+        "Incline DB Curl",
+        "3×10"
+       ]
+      ],
+      "n": "Pull-up progression i gang."
+     },
+     {
+      "t": "cond",
+      "l": "Dag 3 — Kondition",
+      "ex": [
+       [
+        "Ski Erg Intervaller",
+        "10×30s/45s"
+       ],
+       [
+        "Sled Drag (baglæns)",
+        "5×20m"
+       ],
+       [
+        "Battle Ropes",
+        "6×20s"
+       ],
+       [
+        "Zone 2 Airdyne",
+        "15 min"
+       ]
+      ],
+      "n": "Upper-dominant, ingen rotation."
+     },
+     {
+      "t": "power",
+      "l": "Dag 4 — Power",
+      "ex": [
+       [
+        "Hex Bar Deadlift (speed)",
+        "6×3 — max speed"
+       ],
+       [
+        "KB Swing (tung)",
+        "5×8"
+       ],
+       [
+        "Sled Sprint",
+        "6×15m"
+       ],
+       [
+        "Med Ball Slam",
+        "4×6"
+       ],
+       [
+        "B Stance RDL",
+        "3×6/side"
+       ]
+      ],
+      "n": "Hastighed og kraft uden hop eller rotation."
+     },
+     {
+      "t": "legs",
+      "l": "Dag 5 — Ben B (hofte & stabilitet)",
+      "ex": [
+       [
+        "Deficit RDL",
+        "4×6"
+       ],
+       [
+        "Banded Deadlift",
+        "4×5"
+       ],
+       [
+        "Cable Pull-Through",
+        "3×10"
+       ],
+       [
+        "Reverse Hyper",
+        "3×12"
+       ],
+       [
+        "Standing Calf Raise",
+        "4×12"
+       ],
+       [
+        "Side Plank Abduction",
+        "3×10/side"
+       ]
+      ],
+      "n": "Anden bendag. Hofte + ballestabilitet."
+     },
+     {
+      "t": "run",
+      "l": "1–2× Zone 2 løb",
+      "n": "Flad overflade. Op til 5 km. Log knæreaktion."
+     }
     ]
-  }
+   }
+  ]
+ },
+ {
+  "phase": "Deload — restitution",
+  "wks": "Uge 5",
+  "pip": "#B45309",
+  "focus": "Load –30%, volumen –40%. Evaluer knæ inden fase 2.",
+  "weeks": [
+   {
+    "w": 5,
+    "title": "Recover — evaluer knæ",
+    "d5": "Let/Mobilitet",
+    "sess": [
+     {
+      "t": "deload",
+      "l": "Dag 1 — Let ben",
+      "ex": [
+       [
+        "Hip Thrust (let)",
+        "3×8"
+       ],
+       [
+        "Hex Bar RDL (let)",
+        "3×6"
+       ],
+       [
+        "Mobilitet",
+        "15 min"
+       ]
+      ]
+     },
+     {
+      "t": "deload",
+      "l": "Dag 2 — Let upper",
+      "ex": [
+       [
+        "Pause Bench",
+        "3×5 — 60%"
+       ],
+       [
+        "Lat Pulldown",
+        "3×10"
+       ],
+       [
+        "Dead Hang",
+        "2×30s"
+       ]
+      ]
+     },
+     {
+      "t": "deload",
+      "l": "Dag 3 — Zone 2",
+      "ex": [
+       [
+        "Ski Erg Zone 2",
+        "20 min"
+       ],
+       [
+        "Mobilitet",
+        "15 min"
+       ]
+      ]
+     },
+     {
+      "t": "deload",
+      "l": "Dag 4 — Let power",
+      "ex": [
+       [
+        "KB Swing (let)",
+        "3×6"
+       ],
+       [
+        "Sled Push (let)",
+        "3×20m"
+       ]
+      ]
+     },
+     {
+      "t": "run",
+      "l": "1× Let løb",
+      "n": "20–25 min. Zone 2."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "phase": "Fase 2 — Max upper + pull-up acceleration",
+  "wks": "Uge 6–9",
+  "pip": "#6A1B9A",
+  "focus": "Upper maksimal styrke to gange om ugen. Pull-up medium → tyndt bånd. Ben vedligeholdes.",
+  "weeks": [
+   {
+    "w": 6,
+    "title": "Medium bånd — øg styrke",
+    "d5": "Upper B",
+    "sess": [
+     {
+      "t": "legs",
+      "l": "Dag 1 — Ben A (vedligehold)",
+      "ex": [
+       [
+        "Barbell Hip Thrust",
+        "4×6"
+       ],
+       [
+        "Hex Bar RDL",
+        "3×6"
+       ],
+       [
+        "Nordic Curl",
+        "3×5"
+       ],
+       [
+        "Seated Calf Raise",
+        "4×12"
+       ]
+      ],
+      "n": "Vedligehold. Ingen nye knæbelastninger."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 2 — Upper A (max styrke)",
+      "ex": [
+       [
+        "Pause Bench Press",
+        "5×4"
+       ],
+       [
+        "Banded Pull-Up (medium)",
+        "4×5"
+       ],
+       [
+        "Eccentric Pull-Up",
+        "4×4 (6s ned)"
+       ],
+       [
+        "Weighted Lat Pulldown",
+        "4×6"
+       ],
+       [
+        "Pendlay-stil Chest-Supported Row",
+        "4×6"
+       ],
+       [
+        "Strict OHP",
+        "4×5"
+       ],
+       [
+        "Hammer Curl",
+        "3×10"
+       ]
+      ],
+      "n": "Maksimal styrke. Pull-up fremgang."
+     },
+     {
+      "t": "cond",
+      "l": "Dag 3 — Kondition",
+      "ex": [
+       [
+        "Ski Erg",
+        "10×30s"
+       ],
+       [
+        "Sled Push (tung)",
+        "5×20m"
+       ],
+       [
+        "Battle Ropes",
+        "6×20s"
+       ],
+       [
+        "Zone 2 Airdyne",
+        "10 min"
+       ]
+      ]
+     },
+     {
+      "t": "power",
+      "l": "Dag 4 — Power",
+      "ex": [
+       [
+        "Hex Bar Deadlift",
+        "5×3 — tung"
+       ],
+       [
+        "KB Swing",
+        "6×8"
+       ],
+       [
+        "Deficit RDL",
+        "4×5"
+       ],
+       [
+        "Sled Sprint",
+        "6×15m"
+       ],
+       [
+        "Single-Leg RDL",
+        "3×6/side"
+       ]
+      ],
+      "n": "Tung hofte-drevet kraft."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 5 — Upper B (volumen)",
+      "ex": [
+       [
+        "Incline DB Press",
+        "4×8"
+       ],
+       [
+        "Arnold Press",
+        "3×8"
+       ],
+       [
+        "Seal Row",
+        "4×8"
+       ],
+       [
+        "Cable Lateral Raise",
+        "4×12"
+       ],
+       [
+        "Face Pull",
+        "3×15"
+       ],
+       [
+        "Farmer Carry (tung)",
+        "4×30m"
+       ],
+       [
+        "Dead Hang",
+        "4×40s"
+       ]
+      ],
+      "n": "Anden upper-dag."
+     },
+     {
+      "t": "run",
+      "l": "1–2× Zone 2 løb"
+     }
+    ]
+   },
+   {
+    "w": 7,
+    "title": "Load op — pull-up styrke bygger",
+    "d5": "Upper B",
+    "sess": [
+     {
+      "t": "legs",
+      "l": "Dag 1 — Ben A (vedligehold)",
+      "ex": [
+       [
+        "Barbell Hip Thrust",
+        "4×6"
+       ],
+       [
+        "Hex Bar RDL",
+        "3×6"
+       ],
+       [
+        "Nordic Curl",
+        "3×5"
+       ],
+       [
+        "Seated Calf Raise",
+        "4×12"
+       ]
+      ],
+      "n": "Vedligehold. Ingen nye knæbelastninger."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 2 — Upper A (max styrke)",
+      "ex": [
+       [
+        "Pause Bench Press",
+        "5×4"
+       ],
+       [
+        "Banded Pull-Up (medium)",
+        "4×6"
+       ],
+       [
+        "Eccentric Pull-Up",
+        "4×5 (7s ned)"
+       ],
+       [
+        "Weighted Lat Pulldown",
+        "4×6"
+       ],
+       [
+        "Pendlay-stil Chest-Supported Row",
+        "4×6"
+       ],
+       [
+        "Strict OHP",
+        "4×5"
+       ],
+       [
+        "Hammer Curl",
+        "3×10"
+       ]
+      ],
+      "n": "Maksimal styrke. Pull-up fremgang."
+     },
+     {
+      "t": "cond",
+      "l": "Dag 3 — Kondition",
+      "ex": [
+       [
+        "Ski Erg",
+        "10×30s"
+       ],
+       [
+        "Sled Push (tung)",
+        "5×20m"
+       ],
+       [
+        "Battle Ropes",
+        "6×20s"
+       ],
+       [
+        "Zone 2 Airdyne",
+        "10 min"
+       ]
+      ]
+     },
+     {
+      "t": "power",
+      "l": "Dag 4 — Power",
+      "ex": [
+       [
+        "Hex Bar Deadlift",
+        "5×3 — tung"
+       ],
+       [
+        "KB Swing",
+        "6×8"
+       ],
+       [
+        "Deficit RDL",
+        "4×5"
+       ],
+       [
+        "Sled Sprint",
+        "6×15m"
+       ],
+       [
+        "Single-Leg RDL",
+        "3×6/side"
+       ]
+      ],
+      "n": "Tung hofte-drevet kraft."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 5 — Upper B (volumen)",
+      "ex": [
+       [
+        "Incline DB Press",
+        "4×8"
+       ],
+       [
+        "Arnold Press",
+        "3×8"
+       ],
+       [
+        "Seal Row",
+        "4×8"
+       ],
+       [
+        "Cable Lateral Raise",
+        "4×12"
+       ],
+       [
+        "Face Pull",
+        "3×15"
+       ],
+       [
+        "Farmer Carry (tung)",
+        "4×30m"
+       ],
+       [
+        "Dead Hang",
+        "4×45s"
+       ]
+      ],
+      "n": "Anden upper-dag."
+     },
+     {
+      "t": "run",
+      "l": "1–2× Zone 2 løb"
+     }
+    ]
+   },
+   {
+    "w": 8,
+    "title": "Tyndt bånd — tæt på unassisted",
+    "d5": "Upper B",
+    "sess": [
+     {
+      "t": "legs",
+      "l": "Dag 1 — Ben A (vedligehold)",
+      "ex": [
+       [
+        "Barbell Hip Thrust",
+        "4×6"
+       ],
+       [
+        "Hex Bar RDL",
+        "3×6"
+       ],
+       [
+        "Nordic Curl",
+        "3×5"
+       ],
+       [
+        "Seated Calf Raise",
+        "4×12"
+       ]
+      ],
+      "n": "Vedligehold. Ingen nye knæbelastninger."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 2 — Upper A (max styrke)",
+      "ex": [
+       [
+        "Pause Bench Press",
+        "5×3 — PR forsøg"
+       ],
+       [
+        "Banded Pull-Up (tyndt)",
+        "4×5"
+       ],
+       [
+        "Eccentric Pull-Up",
+        "4×5 (8s ned)"
+       ],
+       [
+        "Weighted Lat Pulldown",
+        "4×6"
+       ],
+       [
+        "Pendlay-stil Chest-Supported Row",
+        "4×6"
+       ],
+       [
+        "Strict OHP",
+        "4×4"
+       ],
+       [
+        "Hammer Curl",
+        "3×10"
+       ]
+      ],
+      "n": "Maksimal styrke. Pull-up fremgang."
+     },
+     {
+      "t": "cond",
+      "l": "Dag 3 — Kondition",
+      "ex": [
+       [
+        "Ski Erg",
+        "10×30s"
+       ],
+       [
+        "Sled Push (tung)",
+        "5×20m"
+       ],
+       [
+        "Battle Ropes",
+        "6×20s"
+       ],
+       [
+        "Zone 2 Airdyne",
+        "10 min"
+       ]
+      ]
+     },
+     {
+      "t": "power",
+      "l": "Dag 4 — Power",
+      "ex": [
+       [
+        "Hex Bar Deadlift",
+        "5×3 — tung"
+       ],
+       [
+        "KB Swing",
+        "6×8"
+       ],
+       [
+        "Deficit RDL",
+        "4×5"
+       ],
+       [
+        "Sled Sprint",
+        "6×15m"
+       ],
+       [
+        "Single-Leg RDL",
+        "3×6/side"
+       ]
+      ],
+      "n": "Tung hofte-drevet kraft."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 5 — Upper B (volumen)",
+      "ex": [
+       [
+        "Incline DB Press",
+        "4×8"
+       ],
+       [
+        "Arnold Press",
+        "3×8"
+       ],
+       [
+        "Seal Row",
+        "4×8"
+       ],
+       [
+        "Cable Lateral Raise",
+        "4×12"
+       ],
+       [
+        "Face Pull",
+        "3×15"
+       ],
+       [
+        "Farmer Carry (tung)",
+        "4×30m"
+       ],
+       [
+        "Dead Hang",
+        "4×50s"
+       ]
+      ],
+      "n": "Anden upper-dag."
+     },
+     {
+      "t": "run",
+      "l": "1–2× Zone 2 løb"
+     }
+    ]
+   },
+   {
+    "w": 9,
+    "title": "Sidste hårde uge — forbered taper",
+    "d5": "Upper B",
+    "sess": [
+     {
+      "t": "legs",
+      "l": "Dag 1 — Ben A (vedligehold)",
+      "ex": [
+       [
+        "Barbell Hip Thrust",
+        "4×6"
+       ],
+       [
+        "Hex Bar RDL",
+        "3×6"
+       ],
+       [
+        "Nordic Curl",
+        "3×5"
+       ],
+       [
+        "Seated Calf Raise",
+        "4×12"
+       ]
+      ],
+      "n": "Vedligehold. Ingen nye knæbelastninger."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 2 — Upper A (max styrke)",
+      "ex": [
+       [
+        "Pause Bench Press",
+        "5×3 — tungeste"
+       ],
+       [
+        "Banded Pull-Up (tyndt)",
+        "4×6"
+       ],
+       [
+        "Eccentric Pull-Up",
+        "4×5 (8s ned)"
+       ],
+       [
+        "Weighted Lat Pulldown",
+        "4×6"
+       ],
+       [
+        "Pendlay-stil Chest-Supported Row",
+        "4×6"
+       ],
+       [
+        "Strict OHP",
+        "4×3"
+       ],
+       [
+        "Hammer Curl",
+        "3×10"
+       ]
+      ],
+      "n": "Maksimal styrke. Pull-up fremgang."
+     },
+     {
+      "t": "cond",
+      "l": "Dag 3 — Kondition",
+      "ex": [
+       [
+        "Ski Erg",
+        "10×30s"
+       ],
+       [
+        "Sled Push (tung)",
+        "5×20m"
+       ],
+       [
+        "Battle Ropes",
+        "6×20s"
+       ],
+       [
+        "Zone 2 Airdyne",
+        "10 min"
+       ]
+      ]
+     },
+     {
+      "t": "power",
+      "l": "Dag 4 — Power",
+      "ex": [
+       [
+        "Hex Bar Deadlift",
+        "5×3 — tung"
+       ],
+       [
+        "KB Swing",
+        "6×8"
+       ],
+       [
+        "Deficit RDL",
+        "4×5"
+       ],
+       [
+        "Sled Sprint",
+        "6×15m"
+       ],
+       [
+        "Single-Leg RDL",
+        "3×6/side"
+       ]
+      ],
+      "n": "Tung hofte-drevet kraft."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 5 — Upper B (volumen)",
+      "ex": [
+       [
+        "Incline DB Press",
+        "4×8"
+       ],
+       [
+        "Arnold Press",
+        "3×8"
+       ],
+       [
+        "Seal Row",
+        "4×8"
+       ],
+       [
+        "Cable Lateral Raise",
+        "4×12"
+       ],
+       [
+        "Face Pull",
+        "3×15"
+       ],
+       [
+        "Farmer Carry (tung)",
+        "4×30m"
+       ],
+       [
+        "Dead Hang",
+        "4×60s"
+       ]
+      ],
+      "n": "Anden upper-dag."
+     },
+     {
+      "t": "run",
+      "l": "1–2× Zone 2 løb"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "phase": "Fase 3 — Power + Pull-Up Test",
+  "wks": "Uge 10–12",
+  "pip": "#0D7377",
+  "focus": "Eksplosivt output uden hop. Første unassisted pull-up W10–11. Pull-up TEST W12.",
+  "weeks": [
+   {
+    "w": 10,
+    "title": "Første unassisted pull-up forsøg",
+    "d5": "—",
+    "sess": [
+     {
+      "t": "legs",
+      "l": "Dag 1 — Ben A (let)",
+      "ex": [
+       [
+        "Hip Thrust",
+        "3×6 — 80%"
+       ],
+       [
+        "Hex Bar RDL",
+        "3×5"
+       ],
+       [
+        "Calf Raise",
+        "3×12"
+       ]
+      ],
+      "n": "Load –20%."
+     },
+     {
+      "t": "upper",
+      "l": "Dag 2 — Upper A",
+      "ex": [
+       [
+        "Pause Bench Press",
+        "4×4"
+       ],
+       [
+        "🎯 Unassisted Pull-Up",
+        "4×1–3 — max effort"
+       ],
+       [
+        "Banded back-up",
+        "3×5"
+       ],
+       [
+        "Eccentric Pull-Up",
+        "2×3 (8s)"
+       ],
+       [
+        "Chest-Supported Row",
+        "3×8"
+       ],
+       [
+        "Strict OHP",
+        "3×5"
+       ],
+       [
+        "Incline DB Curl",
+        "3×10"
+       ]
+      ],
+      "n": "FØRSTE unassisted pull-up forsøg. Log præcist."
+     },
+     {
+      "t": "cond",
+      "l": "Dag 3 — Kondition (let)",
+      "ex": [
+       [
+        "Ski Erg",
+        "8×30s"
+       ],
+       [
+        "Sled Drag",
+        "4×20m"
+       ],
+       [
+        "Zone 2",
+        "15 min"
+       ]
+      ]
+     },
+     {
+      "t": "power",
+      "l": "Dag 4 — Power",
+      "ex": [
+       [
+        "Hex Bar Deadlift (speed)",
+        "6×2"
+       ],
+       [
+        "KB Swing",
+        "6×6"
+       ],
+       [
+        "Deficit RDL",
+        "4×5"
+       ],
+       [
+        "Sled Sprint",
+        "6×15m"
+       ],
+       [
+        "Med Ball Slam",
+        "3×6"
+       ]
+      ],
+      "n": "Hastighed prioriteret."
+     },
+     {
+      "t": "run",
+      "l": "1× Let løb",
+      "n": "Max 4 km."
+     }
+    ]
+   },
+   {
+    "w": 11,
+    "title": "Beat W10 — pres pull-up reps",
+    "d5": "—",
+    "sess": [
+     {
+      "t": "legs",
+      "l": "Dag 1 — Ben A (let)",
+      "ex": [
+       [
+        "Hip Thrust",
+        "3×6"
+       ],
+       [
+        "Calf Raise",
+        "3×12"
+       ],
+       [
+        "Lateral Band Walk",
+        "3×15"
+       ]
+      ]
+     },
+     {
+      "t": "upper",
+      "l": "Dag 2 — Upper A",
+      "ex": [
+       [
+        "Pause Bench Press",
+        "4×3"
+       ],
+       [
+        "🎯 Unassisted Pull-Up",
+        "4×1–4"
+       ],
+       [
+        "Banded back-up",
+        "2×5"
+       ],
+       [
+        "Chest-Supported Row",
+        "3×8"
+       ],
+       [
+        "Strict OHP",
+        "3×4"
+       ],
+       [
+        "Hammer Curl",
+        "3×10"
+       ]
+      ],
+      "n": "Slå W10 pull-up reps."
+     },
+     {
+      "t": "cond",
+      "l": "Dag 3 — Kondition (let)",
+      "ex": [
+       [
+        "Ski Erg",
+        "6×30s"
+       ],
+       [
+        "Zone 2",
+        "20 min"
+       ]
+      ]
+     },
+     {
+      "t": "power",
+      "l": "Dag 4 — Power",
+      "ex": [
+       [
+        "Hex Bar Deadlift (speed)",
+        "5×2"
+       ],
+       [
+        "KB Swing",
+        "5×6"
+       ],
+       [
+        "B Stance RDL",
+        "3×5/side"
+       ],
+       [
+        "Sled Sprint",
+        "5×15m"
+       ]
+      ]
+     },
+     {
+      "t": "run",
+      "l": "1× Meget let løb",
+      "n": "20–25 min."
+     }
+    ]
+   },
+   {
+    "w": 12,
+    "title": "🎯 PULL-UP TEST + peak uge",
+    "d5": "—",
+    "sess": [
+     {
+      "t": "upper",
+      "l": "Dag 1 — PULL-UP TEST 🎯",
+      "ex": [
+       [
+        "🎯 PULL-UP TEST",
+        "5 sæt — max reps"
+       ],
+       [
+        "Banded back-up",
+        "2×5"
+       ],
+       [
+        "Pause Bench Press",
+        "3×5 — let"
+       ],
+       [
+        "Lat Pulldown",
+        "3×10"
+       ]
+      ],
+      "n": "Max unassisted pull-ups. 5 sæt. Fuld restitution imellem. Log hvert rep."
+     },
+     {
+      "t": "power",
+      "l": "Dag 4 — Power",
+      "ex": [
+       [
+        "Hex Bar Deadlift (speed)",
+        "4×2"
+       ],
+       [
+        "KB Swing",
+        "5×6"
+       ],
+       [
+        "Sled Sprint",
+        "5×15m"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
 ];
 
 let PROGRAM = load('program', null) || JSON.parse(JSON.stringify(DEFAULT_PROGRAM));
@@ -938,7 +2478,7 @@ function initFirebaseSync(){
         if(!snap.exists()) return;
         const data = snap.data();
         let changed = false;
-        ['diary','cycleLog','cycleSetup','sessionLogs','program'].forEach(field=>{
+        ['diary','cycleLog','cycleSetup','sessionLogs','program','opData'].forEach(field=>{
           if(data[field] !== undefined){
             const incoming = JSON.stringify(data[field]);
             const current = localStorage.getItem('ida_'+field);
@@ -950,6 +2490,7 @@ function initFirebaseSync(){
               if(field==='cycleSetup') cycleSetup = data[field];
               if(field==='sessionLogs') sessionLogs = data[field];
               if(field==='program') PROGRAM = data[field];
+              if(field==='opData') opData = data[field];
             }
           }
         });
@@ -963,6 +2504,7 @@ function initFirebaseSync(){
             if(id==='cyklus') renderCycle();
             if(id==='log') renderLog();
             if(id==='program') renderProgram();
+            if(id==='op') renderOp();
             if(id==='rediger') renderEditor();
           }
         }
@@ -1001,7 +2543,7 @@ function showPage(id,tabEl,navEl){
   // sync tab + nav
   const tabs=document.querySelectorAll('.tab');
   const navs=document.querySelectorAll('.nav-btn');
-  const pages=['hjem','program','log','cyklus','dagbog','knae','rediger'];
+  const pages=['hjem','program','log','cyklus','dagbog','knae','op','rediger'];
   const idx=pages.indexOf(id);
   if(idx>=0){tabs[idx]?.classList.add('on');navs[idx]?.classList.add('on');}
   if(id==='hjem')renderHjem();
@@ -1009,6 +2551,7 @@ function showPage(id,tabEl,navEl){
   if(id==='cyklus')renderCycle();
   if(id==='program')renderProgram();
   if(id==='log')renderLog();
+  if(id==='op')renderOp();
   if(id==='rediger')renderEditor();
 }
 
@@ -1108,7 +2651,7 @@ function renderProgram(){
 function getCyclePhase(day,len){
   if(day<=5)return{name:"🔴 Menstruation",rec:"Reducer intensitet. Mobilitet og Zone 2 er perfekt.",bg:"rgba(244,114,182,.12)",color:"#F472B6"};
   if(day<=13)return{name:"🌱 Follikulær",rec:"Bedste fase til tung styrke. Pres på belastningen.",bg:"rgba(74,222,128,.1)",color:"#4ADE80"};
-  if(day<=16)return{name:"⚡ Ovulation",rec:"Peak power. Ideal til Dag 4 power og MT.",bg:"rgba(251,191,36,.1)",color:"#FBBF24"};
+  if(day<=16)return{name:"⚡ Ovulation",rec:"Peak power. Ideal til Dag 4 power.",bg:"rgba(251,191,36,.1)",color:"#FBBF24"};
   return{name:"🌙 Luteal",rec:"Moderat intensitet. Ekstra restitution.",bg:"rgba(167,139,250,.1)",color:"#A78BFA"};
 }
 
@@ -1627,6 +3170,27 @@ function resetProgram(){
   renderEditor();
 }
 
+
+// OPERATION
+let opData=load('opData',{date:'',done:{}});
+const OP_ITEMS=['Book/bekræft operationsdato og forundersøgelse','Spørg kirurgen: resektion eller sutur + restriktioner','Aftal fysioterapeut til genoptræning (start uge 1)','Køb/lån krykker, kølepose og tape til forbinding','Aftal hjælp de første dage (transport, indkøb, mad)','Planlæg arbejde/coaching: aflys eller vikar de første 1-2 uger','Meld afbud til Muay Thai-træning og hold','Stop med tunge/rotation-øvelser – kør prehab 3×/uge','Øv krykke-gang og ben-fri øvelser hjemme','Fyld køleskab/fryser og gør soveplads klar','Pak taske: løse bukser, ladere, id, medicinliste','Følg hospitalets fastekrav og medicininstruks'];
+function persistOp(){save('opData',opData);fbSaveField('opData',opData);}
+function setOpDate(v){opData.date=v;persistOp();renderOp();}
+function toggleOpItem(i){opData.done[i]=!opData.done[i];persistOp();renderOp();}
+function renderOp(){
+  const inp=document.getElementById('op-date');if(!inp)return;
+  inp.value=opData.date||'';
+  const c=document.getElementById('op-count'),ph=document.getElementById('op-phase');
+  if(!opData.date){c.textContent='Ingen dato valgt';ph.textContent='Vælg dato når den er kendt – nedtælling og fase vises her.';}
+  else{
+    const today=new Date();today.setHours(0,0,0,0);
+    const d=Math.round((new Date(opData.date+'T00:00:00')-today)/86400000);
+    if(d>0){c.textContent=d+' dage til operation';ph.textContent=d>14?'Pre-op: byg styrke og kør prehab.':'Sidste fase: fokus på forberedelse, restitution og tjekliste.';}
+    else if(d===0){c.textContent='Operation i dag';ph.textContent='Følg hospitalets instruks. Held og lykke!';}
+    else{const w=Math.floor(-d/7);c.textContent='Post-op: '+(-d)+' dage ('+w+' uger)';ph.textContent=w<2?'Fase 1 – Beroligelse':w<6?'Fase 2 – Bevægelighed & basisstyrke':w<12?'Fase 3 – Styrke':'Fase 4 – Eksplosivitet & retur (efter grønt lys)';}
+  }
+  document.getElementById('op-checklist').innerHTML=OP_ITEMS.map((t,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;color:${opData.done[i]?'var(--text3,#777)':'var(--text2)'};${opData.done[i]?'text-decoration:line-through':''}"><input type="checkbox" ${opData.done[i]?'checked':''} onchange="toggleOpItem(${i})" style="margin-top:2px"><span>${t}</span></label>`).join('');
+}
 
 // INIT
 document.getElementById('d-date').value=new Date().toISOString().split('T')[0];
